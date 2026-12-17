@@ -27,7 +27,7 @@ The simulation advances in ticks of `tick_seconds` = 1 s, starting at `now = 0`.
 
 ## 2. Machines and billing
 
-`fleetsim.CATALOG` (also passed to `Policy.__init__`) holds the constants and the VM types:
+`fleetsim.CATALOG` (also passed to `Policy.__init__`) holds the constants (`tick_seconds`, `billing_block_seconds`, `max_fleet`, `system_reserved_gb`, `reserved_price_factor`, `reservable_types`, `spot_mean_lifetime_seconds`, `max_jitter`, `oversub_efficiency`, `alpha`) and the VM types:
 
 | type   | vCPUs | RAM GB | USD / hour | boot (s) | notes |
 |--------|------:|-------:|-----------:|---------:|-------|
@@ -96,9 +96,9 @@ The policy chooses the number of threads when it places a task (1 to `max_thread
 * `Place` sets a **memory limit** (`mem_limit`, GB) for the task. The limits of the tasks on a VM may add up
   to at most its `usable_gb`; a `Place` that would break this is rejected as invalid.
 * A task's memory use grows as it makes progress and reaches its peak part-way through its work. The
-  peak is a few percent above the nominal figure for the chosen thread count; how far above varies from
-  task to task (it is a fixed property of each task) and is never more than a small single-digit
-  percentage.
+  peak is up to `max_jitter` (0.06, i.e. 6%, exposed in `CATALOG["max_jitter"]`) above the nominal figure
+  for the chosen thread count; the exact fraction within `[0, max_jitter]` varies from task to task and is
+  hidden from the policy.
 * If a task's memory use exceeds its limit it is **OOM-killed**: one OOM event, all progress lost, and the
   task returns to the queue (`attempts` increases; its latency clock keeps running).
 

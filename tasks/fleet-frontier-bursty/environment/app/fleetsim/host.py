@@ -49,7 +49,9 @@ def main(argv):
             elif msg["type"] == "reserve":
                 fn = getattr(policy, "reservations", None)
                 res = fn() if fn is not None else {}
-                reply = {"ok": True, "reservations": dict(res or {})}
+                if res is None:
+                    res = {}
+                reply = {"ok": True, "reservations": dict(res) if isinstance(res, dict) else res}
             elif msg["type"] == "tick":
                 view = view_from_dict(msg["view"])
                 actions = policy.decide(msg["now"], view) or []

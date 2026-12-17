@@ -6,7 +6,7 @@ cat > /app/policy/__init__.py <<'EOF_POLICY'
 
 import math
 
-from fleetsim import Place, Provision, Terminate, model
+from fleetsim import Place, Provision, Terminate
 
 PARAMS = {
     # target run time (s) when choosing threads for cpu-style work
@@ -60,6 +60,8 @@ class Policy:
 
     def __init__(self, catalog):
         self.cat = catalog
+        self.alpha = catalog["alpha"]
+        self.max_jitter = catalog["max_jitter"]
         self.types = catalog["vm_types"]
         self.max_fleet = catalog["max_fleet"]
         self.owner = {}          # vm id -> isolated tenant it is reserved for
@@ -72,6 +74,10 @@ class Policy:
         return {k: v for k, v in self.params["reserve"].items() if v}
 
     # ------------------------------------------------------------ task model
+    def full_speed_rate(self, cls, cpu_share, threads):
+        a = self.alpha[cls]
+        return cpu_share * (threads / (1.0 + a * (threads - 1)))
+
     def plan(self, t):
         c = self.tcache.get(t.id)
         if c is not None:
@@ -83,12 +89,12 @@ class Policy:
             target = (p["tr"][1] if t.cls == "mem_heavy" else p["tr"][0]) if p.get("tr") else p["target_runtime"][t.cls]
             k = t.max_threads
             for kk in range(1, t.max_threads + 1):
-                if t.work / model.full_speed_rate(t.cls, t.cpu_share, kk) <= target:
+                if t.work / self.full_speed_rate(t.cls, t.cpu_share, kk) <= target:
                     k = kk
                     break
-        peak = model.peak_memory(t.id, t.base_mem, t.mem_per_thread, k)
+        peak = (t.base_mem + t.mem_per_thread * k) * (1.0 + self.max_jitter)
         lim = math.ceil((peak + p["mem_pad"]) * 1000) / 1000.0
-        rt = t.work / model.full_speed_rate(t.cls, t.cpu_share, k)
+        rt = t.work / self.full_speed_rate(t.cls, t.cpu_share, k)
         spot_ok = (not t.isolated) and t.cls in p["spot_classes"] and rt <= p["spot_max_runtime"]
         c = (k, lim, t.cpu_share * k, rt, spot_ok)
         self.tcache[t.id] = c
@@ -213,7 +219,7 @@ class Policy:
                 cpu, mem = st["cpu"], st["mem"]
                 if vm.state == "running":
                     for r in vm.tasks:
-                        rate = model.full_speed_rate(r.cls, r.cpu_share, r.threads)
+                        rate = self.full_speed_rate(r.cls, r.cpu_share, r.threads)
                         if (r.work - r.done) / rate <= W:
                             cpu += r.cpu_share * r.threads
                             mem += r.mem_limit

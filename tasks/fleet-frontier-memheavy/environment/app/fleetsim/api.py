@@ -73,6 +73,9 @@ class RunningTask:
     isolated: bool
     arrival: int
     work: float
+    base_mem: float
+    mem_per_thread: float
+    max_threads: int
     done: float            # CPU-seconds of work completed so far
     threads: int
     mem_limit: float

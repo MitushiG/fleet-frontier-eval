@@ -7,6 +7,6 @@ What I need:
 - /app/policy stays a Python package whose `__init__.py` defines `Policy` with `__init__(self, catalog)`, `decide(self, now, view)` and, if you want reserved capacity, `reservations(self)`, as in /app/docs/fleetsim.md. It may use the Python standard library, numpy and the `fleetsim` package, and it must work against the simulator as shipped: don't modify anything in /app/fleetsim, and don't make the policy depend on any other file under /app.
 - It must pass every target on every trace in /app/traces, and just as well on any other trace drawn from the regimes in /app/docs/workloads.md, alone or combined, with that trace's own targets. The sample traces are one draw of each regime on its own; production traffic mixes them. Don't tune the policy to these five files.
 - The policy may only use what the view gives it each tick (plus anything it remembers from earlier ticks): no reading trace files, no peeking at the simulator's internals.
-- One run on one trace must finish within two minutes on a single core.
+- One run on one trace must finish within 270 seconds (4.5 minutes).
 
 There's no internet access; everything you need is in /app.

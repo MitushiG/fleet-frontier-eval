@@ -31,8 +31,14 @@ SPOT_MEAN_LIFETIME_SECONDS = 5400
 RESERVED_PRICE_FACTOR = 0.6
 RESERVABLE_TYPES = ("std-2", "std-4", "std-8", "std-16", "std-32", "mem-4", "mem-8", "mem-16", "mem-32")
 
+from .model import ALPHA, MAX_JITTER, OVERSUB_EFFICIENCY
+
 CATALOG = {
     "tick_seconds": TICK_SECONDS,
+    "spot_mean_lifetime_seconds": SPOT_MEAN_LIFETIME_SECONDS,
+    "max_jitter": MAX_JITTER,
+    "oversub_efficiency": OVERSUB_EFFICIENCY,
+    "alpha": dict(ALPHA),
     "billing_block_seconds": BILLING_BLOCK_SECONDS,
     "max_fleet": MAX_FLEET,
     "system_reserved_gb": SYSTEM_RESERVED_GB,

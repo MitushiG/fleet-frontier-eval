@@ -39,13 +39,27 @@ Each task exposes **5 visible single-regime traces** (`steady_mixed`, `diurnal`,
 
 ---
 
-## Running With Harbor
+## Running & Verifying
 
 ```bash
-# Verify solvability (oracle = 1) and baseline rejection (nop = 0)
+# Run static + runtime doc-vs-code contract tests (and full 33-trace oracle verification)
+python3 verify_all.py
+python3 verify_all.py --full
+
+# Verify solvability (oracle = 1) and baseline rejection (nop = 0) with Harbor
 harbor run -p tasks/fleet-autoscaler-frontier -a oracle
 harbor run -p tasks/fleet-autoscaler-frontier -a nop
 
 # Evaluate a coding agent (requires your own API key)
 harbor run -p tasks/fleet-autoscaler-frontier -a claude-code -m claude-sonnet-5-5 -k 3
 ```
+
+---
+
+## v1.1 Spec-vs-Simulator Audit Fixes
+Following an audit comparing `instruction.md` and `docs/fleetsim.md` line-by-line against `fleetsim/`:
+1. **Zero-peek oracle & public constants:** Removed `fleetsim.model` from `fleetsim.__all__` and removed `model.peak_memory(t.id)` from all 3 oracle policies (`solution/solve.sh`). Oracles now use honest worst-case `1 + CATALOG["max_jitter"]` (1.06×) padding and public `CATALOG["alpha"]` speedup constants, with trace targets recalibrated to 1.02× cost / 1.05× p95 of the honest oracle. *(Note: the historical Sonnet 5.5 evaluation trajectories in the interactive report were collected on v1.0 prior to these contract fixes.)*
+2. **`cost_committed` bug fix:** Excluded reserved VMs from `view.metrics["cost_committed"]` in `engine.py` to match `docs/fleetsim.md` §6.
+3. **`RunningTask` contract fix:** Added missing `base_mem`, `mem_per_thread`, and `max_threads` fields to `RunningTask` (`api.py` / `engine.py`) to match `docs/fleetsim.md` §3 & §6.
+4. **Catalog, timeout, and reservation error handling:** Added `spot_mean_lifetime_seconds`, `max_jitter`, `oversub_efficiency`, and `alpha` to `CATALOG`; aligned `instruction.md` trace timeout (`270 s`) with `tests/test_outputs.py`; fixed `host.py` so non-dict `reservations()` returns log `invalid_actions` instead of crashing.
+5. **Automated contract test (`verify_all.py`):** Mechanically enforces all 4 invariants above across all 3 tasks.

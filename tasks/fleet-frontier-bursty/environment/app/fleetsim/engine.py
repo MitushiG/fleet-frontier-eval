@@ -49,7 +49,9 @@ class _Task:
 
     def running_dict(self):
         return {"id": self.id, "tenant": self.tenant, "cls": self.cls, "isolated": self.isolated,
-                "arrival": self.arrival, "work": self.work, "done": self.done, "threads": self.threads,
+                "arrival": self.arrival, "work": self.work, "base_mem": self.base_mem,
+                "mem_per_thread": self.mem_per_thread, "max_threads": self.max_threads,
+                "done": self.done, "threads": self.threads,
                 "mem_limit": self.mem_limit, "cpu_share": self.cpu_share, "started_at": self.started_at}
 
 
@@ -214,7 +216,7 @@ class Simulation:
                 "arrivals_last_600s": recent,
                 "cost_committed": round(self.cost + sum(
                     model.blocks_billed(v.provisioned_at, self.now, self.block) * v.spec["usd_per_block"]
-                    for v in self.vms.values()), 6),
+                    for v in self.vms.values() if not v.reserved), 6),
             },
         }
 
