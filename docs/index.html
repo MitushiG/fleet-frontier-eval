@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --paper:#f2f0e8;
+  --surface:#fbfaf5;
+  --ink:#182923;
+  --muted:#65746d;
+  --line:#d2d8cf;
+  --forest:#173c32;
+  --forest2:#244e42;
+  --acid:#d8f36a;
+  --budget:#d77c4c;
+  --pass:#287557;
+  --fail:#c64d42;
+  --soft:#e8ece4;
+  --accent2:#587b91;
+  --display:'Manrope',Arial,sans-serif;
+  --body:'Source Sans 3',Arial,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --rail:224px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.68}
+a{color:inherit}
+::selection{background:var(--acid);color:var(--forest)}
+.side-index{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--forest);color:#f3f2e9;padding:30px 24px 24px;display:flex;flex-direction:column;z-index:20}
+.brand{font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;line-height:1.25}
+.brand-mark{width:34px;height:5px;background:var(--acid);margin:0 0 17px}
+.rail-caption{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#b9c9bd;margin-top:42px;margin-bottom:12px}
+.side-index nav{display:grid;gap:5px}
+.side-index nav a{display:flex;align-items:center;gap:11px;text-decoration:none;padding:9px 8px;border-left:2px solid transparent;color:#d4dfd7;font-size:13px;transition:background .18s ease,border-color .18s ease}
+.side-index nav a span{font-family:var(--mono);font-size:10px;color:var(--acid)}
+.side-index nav a:hover,.side-index nav a:focus-visible{background:rgba(255,255,255,.08);border-left-color:var(--acid);outline:none}
+.rail-foot{margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-family:var(--mono);font-size:10px;line-height:1.7;color:#b9c9bd}
+.wrap{max-width:1160px;margin:0 auto 0 calc(var(--rail) + max(28px,calc((100vw - var(--rail) - 1160px)/2)));padding:42px clamp(24px,4.5vw,66px) 100px}
+h1,h2,h3,.eyebrow,.num,.actnum{font-family:var(--display);text-wrap:balance}
+h1{font-size:clamp(42px,5.8vw,76px);line-height:.98;font-weight:700;letter-spacing:-.065em;margin:23px 0 20px;max-width:900px}
+h2{font-size:clamp(32px,4vw,50px);line-height:1.02;font-weight:700;letter-spacing:-.05em;margin:0 0 9px}
+h3{font-size:19px;font-weight:700;letter-spacing:-.025em;line-height:1.22;margin:0 0 10px}
+p{margin:0 0 13px;max-width:72ch}
+.eyebrow{font-family:var(--mono);font-size:10.5px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase;color:var(--acid);font-weight:500;max-width:76ch}
+.mono{font-family:var(--mono);font-size:12px}
+.lede{font-size:clamp(17px,1.7vw,21px);line-height:1.5;color:#d4e0d8;max-width:62ch}
+.wrap>header{position:relative;overflow:hidden;background:var(--forest);color:#f7f5ec;padding:clamp(30px,5vw,58px);margin-bottom:42px;isolation:isolate}
+.wrap>header:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;border:1px solid rgba(216,243,106,.19);border-radius:50%;right:-180px;top:-240px;box-shadow:0 0 0 36px rgba(216,243,106,.035),0 0 0 82px rgba(216,243,106,.025),0 0 0 132px rgba(216,243,106,.018)}
+.wrap>header:after{content:"";display:none}
+.wrap>header h1{color:#f7f5ec}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:38px;padding-top:17px;border-top:1px solid rgba(245,245,235,.23)}
+.kpis>div{background:transparent;border:0;border-right:1px solid rgba(245,245,235,.18);border-radius:0;padding:4px 18px 2px 0;margin-right:18px;min-width:0}
+.kpis>div:last-child{border-right:0;margin-right:0}
+.kpis .num{font-size:clamp(27px,3vw,39px);font-weight:700;letter-spacing:-.05em;color:var(--acid);font-variant-numeric:tabular-nums;line-height:1.2}
+.kpis .lab{font-size:11px;line-height:1.45;color:#c5d3ca;margin-top:7px}
+.executive-bridge{margin:0 0 76px;padding:25px 0 30px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.bridge-label,.section-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--budget);font-weight:500}
+.bridge-head{display:grid;grid-template-columns:minmax(180px,.65fr) 2fr;gap:24px;margin:13px 0 8px;align-items:start}
+.bridge-head h2{font-size:clamp(26px,3vw,37px);max-width:300px}
+.bridge-head p{color:var(--ink);font-size:15.5px;line-height:1.74;margin:0;max-width:68ch}
+.bridge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.bridge-card{padding:18px 22px 0 0;margin-right:22px;border-right:1px solid var(--line)}
+.bridge-card:last-child{border:0;margin:0;padding-right:0}
+.bridge-card .bridge-index{font-family:var(--mono);font-size:10px;color:var(--accent2);letter-spacing:.1em;margin-bottom:10px}
+.bridge-card h3{font-size:17px;max-width:22ch}
+.bridge-card p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}
+.act{margin-top:92px;display:grid;gap:27px;scroll-margin-top:25px}
+.acthead{display:grid;grid-template-columns:100px 1fr;gap:22px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:22px;position:relative}
+.actnum{font-size:92px;line-height:.72;font-weight:700;letter-spacing:-.09em;color:var(--budget)}
+.q{font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--muted);margin-top:12px;max-width:78ch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2>*,.grid3>*{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:23px 24px;box-shadow:4px 4px 0 rgba(23,60,50,.035)}
+.define{border:0;border-left:5px solid var(--budget);background:#e6e9dd;padding:22px 26px;border-radius:0}
+.define p{font-family:var(--display);font-size:clamp(19px,2vw,23px);line-height:1.42;letter-spacing:-.025em;margin:0;max-width:72ch}
+.define b{color:var(--forest)}
+.small{font-size:13px;line-height:1.6;color:var(--muted)}
+.chip{display:inline-block;font-family:var(--mono);font-size:10px;line-height:1.4;padding:4px 7px;border-radius:2px;border:1px solid var(--line);white-space:nowrap;letter-spacing:.015em}
+.chip.ok{color:var(--pass);border-color:var(--pass)}
+.chip.no{color:var(--fail);border-color:var(--fail)}
+.chip.mid{color:#a65b2f;border-color:var(--budget)}
+.essay{background:#e8ebe3;border:0;border-top:1px solid #cbd4c8;border-bottom:1px solid #cbd4c8;border-radius:0;padding:26px 30px 28px;display:grid;gap:5px}
+.essay p{font-size:15px;line-height:1.82;max-width:82ch;color:#35463e}
+.essay .sig{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px}
+.hier{list-style:none;counter-reset:h;margin:4px 0 14px;padding:0;display:grid;gap:7px;max-width:540px}
+.hier li{counter-increment:h;display:grid;grid-template-columns:28px 1fr;align-items:center;gap:11px;font-family:var(--display);font-weight:600;font-size:14px}
+.hier li:before{content:counter(h);font-family:var(--mono);font-size:10px;text-align:center;border:1px solid #aebbb0;border-radius:2px;padding:3px 0;color:var(--muted)}
+.hier li:nth-child(n+4):before{border-color:var(--budget);color:#a65b2f}
+.ladder{display:grid;gap:0;border-top:1px solid var(--line)}
+.rung{display:grid;grid-template-columns:43px minmax(0,1fr) auto;gap:15px;align-items:start;padding:17px 15px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;position:relative}
+.rung .n{font-family:var(--mono);font-size:11px;color:var(--accent2);padding-top:3px}
+.rung .t{min-width:0}
+.rung .t>b{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.015em}
+.rung .t span{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:3px}
+.rung .t .learnt{color:var(--ink);font-size:13px;line-height:1.6;margin-top:8px;max-width:78ch}
+.rung .t .learnt b{font-family:var(--body);font-weight:700;color:var(--forest)}
+.rung.final{background:#f8e9df;border:0;border-left:4px solid var(--budget);padding-left:14px}
+.hyp{font-family:var(--mono);font-size:9px;color:var(--accent2);letter-spacing:.09em;text-transform:uppercase;margin-top:8px}
+.confirm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.confirm>div{min-width:0}
+.confirm .panel{background:transparent;box-shadow:none;border:0;border-top:2px solid var(--pass);padding:17px 0 0}
+.confirm>div:last-child{border-top-color:var(--budget)}
+.chartbox{overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0 4px;margin-top:12px}
+svg text{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--muted);margin-top:12px;font-family:var(--mono)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}
+.tabs button{font-family:var(--mono);font-size:10px;line-height:1.4;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:8px 10px;cursor:pointer}
+.tabs button[aria-pressed="true"]{border-color:var(--forest);background:var(--forest);color:#fff;font-weight:500}
+.tabs button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.trow{display:grid;grid-template-columns:62px minmax(100px,1fr) 120px;gap:12px;align-items:center;font-family:var(--mono);font-size:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.bar{position:relative;height:17px;background:#e4e8df;border-radius:1px;overflow:visible}
+.bar i{position:absolute;top:0;bottom:0;left:0;border-radius:1px}
+.bar .line{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--budget)}
+.tmeta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.fm{display:grid;gap:13px}
+.fm .panel{padding:22px 24px}
+.fm .panel h3{display:flex;gap:10px;align-items:baseline}
+.fm .tag{font-family:var(--mono);font-size:10px;color:var(--fail);letter-spacing:.08em}
+.evid{font-family:var(--mono);font-size:10px;line-height:1.65;background:#ecefe8;border-left:2px solid var(--accent2);padding:10px 12px;margin-top:12px;color:#31453b;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);padding:8px 14px}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;counter-reset:s}
+.pipe>div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent2);border-radius:1px;padding:13px 12px;min-width:0;font-size:12px;line-height:1.5;color:var(--muted)}
+.pipe>div b{display:block;font-family:var(--display);font-size:13px;color:var(--ink);margin-bottom:5px}
+.gate{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}
+.gate .k{font-family:var(--mono);font-size:10px;color:var(--accent2);padding-top:3px;white-space:nowrap;text-transform:uppercase}
+.score-explainer{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:start;background:var(--forest);color:#f5f3eb;padding:20px 24px;margin:18px 0 3px}
+.score-explainer .section-label{color:var(--acid);padding-top:3px}
+.score-explainer p{font-size:13px;line-height:1.65;color:#d4e0d8;margin:0;max-width:78ch}
+.score-explainer strong{color:var(--acid)}
+.evidence-boundary{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:26px 0 0;border-top:1px solid var(--ink)}
+.evidence-boundary h3{font-size:18px}
+.evidence-boundary p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.evidence-boundary .boundary-title{grid-column:1/-1;margin-bottom:-10px}
+.scale-bridge{padding:20px 24px;background:#e7ebdf;border-left:4px solid var(--accent2);display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:start}
+.scale-bridge h3{font-size:16px;margin:0}
+.scale-bridge p{font-size:13px;line-height:1.65;color:#4f6258;margin:0}
+.closing-synthesis{margin-top:76px;background:var(--forest);color:#f5f3eb;padding:30px 34px;display:grid;grid-template-columns:180px 1fr;gap:24px;align-items:start}
+.closing-synthesis .section-label{color:var(--acid)}
+.closing-synthesis p{font-family:var(--display);font-size:clamp(19px,2.4vw,27px);line-height:1.35;letter-spacing:-.025em;margin:0;max-width:55ch}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--ink)}
+footer details summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:14px}
+footer p{max-width:none}
+@media(max-width:1100px){:root{--rail:190px}.side-index{padding-inline:19px}.wrap{padding-inline:30px}.pipe{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:850px){:root{--rail:0px}.side-index{position:relative;width:100%;height:auto;padding:16px 22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}.brand-mark{display:none}.brand{font-size:12px}.rail-caption,.rail-foot{display:none}.side-index nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px}.side-index nav a{font-size:11px;padding:7px 8px}.side-index nav a span{display:none}.wrap{margin:0 auto;padding:26px 22px 70px}.wrap>header{padding:30px 26px}.wrap>header:after{display:none}.act{margin-top:72px}.bridge-head{grid-template-columns:1fr;gap:10px}.bridge-head h2{max-width:none}.bridge-grid{grid-template-columns:1fr}.bridge-card{border-right:0;border-bottom:1px solid var(--line);margin:0;padding:16px 0}.bridge-card:last-child{border-bottom:0}.grid3{grid-template-columns:1fr 1fr}.pipe{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){body{font-size:15px}.side-index{display:block;padding:13px 16px}.brand{margin-bottom:10px}.side-index nav{justify-content:flex-start}.side-index nav a{font-size:10px;padding:5px 7px}.wrap{padding:16px 14px 54px}.wrap>header{padding:27px 21px;margin-bottom:28px}h1{font-size:clamp(39px,12vw,58px);margin:20px 0 17px}.lede{font-size:16px}.kpis{grid-template-columns:1fr 1fr;row-gap:17px;margin-top:28px}.kpis>div{border-right:0;margin-right:0;padding-right:10px}.kpis>div:nth-child(odd){border-right:1px solid rgba(245,245,235,.18)}.act{margin-top:60px;gap:21px}.acthead{grid-template-columns:58px 1fr;gap:13px;padding-bottom:16px}.actnum{font-size:62px}.acthead h2{font-size:32px}.q{font-size:9px;margin-top:8px}.grid2,.grid3,.confirm,.evidence-boundary{grid-template-columns:1fr}.panel{padding:18px}.define{padding:19px}.essay{padding:20px 18px}.essay p{font-size:14px}.rung{grid-template-columns:27px minmax(0,1fr);gap:10px;padding:15px 6px}.rung>.chip{grid-column:2;justify-self:start}.pipe{grid-template-columns:1fr 1fr}.score-explainer,.scale-bridge,.closing-synthesis{grid-template-columns:1fr;gap:8px;padding:18px}.evidence-boundary .boundary-title{grid-column:auto;margin:0}.trow{grid-template-columns:52px minmax(85px,1fr) 104px;gap:7px;font-size:9px}.tablewrap{padding:5px 9px}th,td{padding:9px 7px;font-size:11px}.gate{grid-template-columns:58px 1fr;gap:9px}.closing-synthesis{margin-top:50px}}
+@media print{.side-index{display:none}.wrap{margin:0 auto;max-width:none;padding:0 12mm}.wrap>header,.closing-synthesis{background:#173c32!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.act{break-inside:auto}.panel,.rung,.pipe>div,.bridge-card{break-inside:avoid}a{text-decoration:none}footer details{display:block}}
+
+/* Typography + rhythm refinement */
+:root{font-synthesis:none}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{font-size:17px;line-height:1.76;font-optical-sizing:auto;font-kerning:normal}
+h1,h2,h3,.brand,.define p,.closing-synthesis p{font-feature-settings:"ss01" 1;}
+h1{font-size:clamp(44px,6vw,80px);line-height:1.035;letter-spacing:-.058em;font-weight:800;margin:27px 0 25px;max-width:940px}
+h2{font-size:clamp(32px,3.8vw,47px);line-height:1.09;letter-spacing:-.043em;font-weight:800;margin:0 0 13px}
+h3{font-size:20px;line-height:1.3;letter-spacing:-.026em;font-weight:750;margin:0 0 14px}
+p{font-size:16.5px;line-height:1.76;margin:0 0 16px;max-width:69ch}
+.wrap{padding-top:54px;padding-bottom:116px}
+.wrap>header{padding:clamp(38px,5.5vw,72px);margin-bottom:58px}
+.eyebrow{font-size:11px;line-height:1.8;letter-spacing:.13em;max-width:82ch}
+.lede{font-size:clamp(18px,1.8vw,22px);line-height:1.62;max-width:65ch}
+.kpis{margin-top:46px;padding-top:22px}
+.kpis>div{padding-top:8px;padding-right:21px;margin-right:21px}
+.kpis .num{font-size:clamp(30px,3.1vw,42px);line-height:1.15}
+.kpis .lab{font-size:12px;line-height:1.6;margin-top:9px}
+.executive-bridge{margin-bottom:92px;padding:32px 0 40px}
+.bridge-head{gap:32px;margin:18px 0 6px}
+.bridge-head h2{font-size:clamp(28px,3vw,39px);line-height:1.12}
+.bridge-head p{font-size:15.5px;line-height:1.72}
+.bridge-card{padding:23px 27px 0 0;margin-right:27px}
+.bridge-card .bridge-index{font-size:10.5px;margin-bottom:13px}
+.bridge-card h3{font-size:18px;line-height:1.32;margin-bottom:10px}
+.bridge-card p{font-size:14px;line-height:1.76}
+.act{margin-top:108px;gap:35px}
+.acthead{grid-template-columns:108px 1fr;gap:26px;padding-bottom:26px}
+.actnum{font-size:100px}
+.acthead h2{margin-bottom:8px}
+.q{font-size:11.5px;line-height:1.75;margin-top:13px}
+.grid2{gap:22px}
+.grid3{gap:20px}
+.panel{padding:29px 30px;box-shadow:5px 5px 0 rgba(23,60,50,.035)}
+.panel p{font-size:16px;line-height:1.73}
+.panel p.small,.small{font-size:14px;line-height:1.72}
+.define{padding:27px 31px}
+.define p{font-size:clamp(20px,2.1vw,25px);line-height:1.52;letter-spacing:-.022em}
+.essay{padding:34px 38px 37px;gap:10px}
+.essay p{font-size:16px;line-height:1.86;max-width:76ch;margin:0 0 5px}
+.essay .sig{font-size:10.5px;margin-bottom:10px}
+.hier{gap:10px;margin:8px 0 18px}
+.hier li{font-size:15px;grid-template-columns:31px 1fr;gap:13px}
+.ladder{margin-top:4px}
+.rung{grid-template-columns:45px minmax(0,1fr) auto;gap:18px;padding:21px 18px}
+.rung .n{font-size:12px}
+.rung .t>b{font-size:16px;line-height:1.4}
+.rung .t span{font-size:14px;line-height:1.65;margin-top:5px}
+.rung .t .learnt{font-size:14px;line-height:1.72;margin-top:10px;max-width:82ch}
+.hyp{font-size:10px;margin-top:10px}
+.confirm{gap:26px;margin-top:25px}
+.confirm .panel{padding-top:20px}
+.chartbox{padding:18px 0 8px;margin-top:17px}
+.legend{font-size:12px;gap:18px;margin-top:15px}
+.tabs{gap:9px;margin:14px 0 19px}
+.tabs button{font-size:11px;padding:9px 12px}
+.trow{font-size:11px;padding:10px 0;gap:14px}
+.fm{gap:18px}
+.fm .panel{padding:27px 29px}
+.fm .panel h3{margin-bottom:13px}
+.fm .tag{font-size:10.5px}
+.evid{font-size:11px;line-height:1.75;padding:12px 14px;margin-top:15px}
+table{font-size:14.5px;line-height:1.6}
+th,td{padding:14px 12px}
+th{font-size:10px}
+.tablewrap{padding:10px 17px}
+.pipe{gap:11px}
+.pipe>div{padding:16px 14px;font-size:13.5px;line-height:1.62}
+.pipe>div b{font-size:14.5px;margin-bottom:8px}
+.gate{grid-template-columns:78px 1fr;gap:17px;padding:16px 0;font-size:14.5px;line-height:1.72}
+.gate .k{font-size:10.5px}
+.score-explainer{padding:25px 29px;margin:23px 0 5px;gap:24px}
+.score-explainer p{font-size:14.5px;line-height:1.75}
+.evidence-boundary{gap:34px;padding-top:32px}
+.evidence-boundary h3{font-size:19px}
+.evidence-boundary p{font-size:14.5px;line-height:1.78}
+.scale-bridge{padding:25px 29px;gap:27px}
+.scale-bridge h3{font-size:17px;line-height:1.35}
+.scale-bridge p{font-size:14.5px;line-height:1.75}
+.closing-synthesis{margin-top:90px;padding:37px 40px;gap:30px}
+.closing-synthesis p{font-size:clamp(21px,2.5vw,29px);line-height:1.43}
+footer{margin-top:70px;padding-top:25px}
+footer details summary{font-size:15px}
+footer .small{font-size:13.5px}
+
+@media(max-width:1100px){
+  .wrap{padding-top:42px}
+  .act{margin-top:88px}
+  .panel{padding:25px}
+  .bridge-card{padding-right:20px;margin-right:20px}
+}
+@media(max-width:850px){
+  body{font-size:16.5px}
+  .wrap{padding:32px 25px 82px}
+  .wrap>header{padding:36px 31px;margin-bottom:45px}
+  .executive-bridge{margin-bottom:70px}
+  .act{margin-top:82px;gap:29px}
+  .acthead{grid-template-columns:78px 1fr;gap:18px}
+  .actnum{font-size:78px}
+  .panel{padding:25px 26px}
+  .essay{padding:28px 28px 31px}
+  .bridge-card{padding:17px 0 19px;margin:0}
+}
+@media(max-width:600px){
+  body{font-size:16px;line-height:1.7}
+  .wrap{padding:20px 16px 62px}
+  .wrap>header{padding:29px 22px;margin-bottom:34px}
+  h1{font-size:clamp(39px,11.5vw,56px);line-height:1.04;letter-spacing:-.055em;margin:21px 0 19px}
+  h2{font-size:32px;line-height:1.1}
+  h3{font-size:19px}
+  p{font-size:15.5px;line-height:1.72}
+  .lede{font-size:16.5px;line-height:1.6}
+  .kpis{margin-top:31px;padding-top:17px;row-gap:18px}
+  .kpis .lab{font-size:11.5px}
+  .executive-bridge{padding:24px 0 28px;margin-bottom:59px}
+  .bridge-head{margin:14px 0 21px;gap:8px}
+  .bridge-head p{font-size:14.5px}
+  .bridge-card p{font-size:14px}
+  .act{margin-top:64px;gap:24px}
+  .acthead{grid-template-columns:55px 1fr;gap:13px;padding-bottom:17px}
+  .actnum{font-size:61px}
+  .acthead h2{font-size:31px}
+  .q{font-size:10px;line-height:1.65}
+  .grid2,.grid3,.confirm,.evidence-boundary{gap:15px}
+  .panel{padding:21px 20px}
+  .panel p{font-size:15.5px}
+  .panel p.small,.small{font-size:13.5px}
+  .define{padding:21px 20px}
+  .define p{font-size:19px;line-height:1.52}
+  .essay{padding:23px 19px 25px;gap:8px}
+  .essay p{font-size:14.7px;line-height:1.78}
+  .rung{padding:17px 6px;gap:9px}
+  .rung .t>b{font-size:14.5px}
+  .rung .t span,.rung .t .learnt{font-size:13px;line-height:1.65}
+  .fm .panel{padding:21px 19px}
+  .pipe{gap:9px}
+  .pipe>div{padding:13px 11px;font-size:12.5px}
+  .gate{grid-template-columns:58px 1fr;gap:10px;font-size:13.5px}
+  .score-explainer,.scale-bridge,.closing-synthesis{padding:20px;gap:10px}
+  .closing-synthesis{margin-top:60px}
+  .closing-synthesis p{font-size:21px}
+  .trow{grid-template-columns:52px minmax(85px,1fr) 104px;gap:7px;font-size:9px}
+  th,td{padding:10px 8px;font-size:11.5px}
+}
+
+.finding-text{display:grid;gap:12px}
+.bridge-grid[style]{border-top:1px solid var(--line)}
+.bridge-grid[style] .bridge-card{margin:0;padding-right:0}
+.bridge-grid[style] .bridge-card p{font-size:15.5px;color:var(--ink);max-width:80ch}
+.define{display:grid;gap:14px}
+.define p,.define p+p{font-family:var(--body);font-size:16px;line-height:1.74;letter-spacing:0;color:var(--ink)}
+.sub-stack{display:grid;gap:22px}
+.sub-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;font-weight:500}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.spec-card{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--forest2);padding:16px 18px;min-width:0}
+.spec-card.amber{border-top-color:var(--budget)}
+.spec-card h4{font-family:var(--display);font-size:15px;font-weight:750;margin:0 0 6px;color:var(--ink);letter-spacing:-.015em}
+.spec-card p{font-size:13.8px;line-height:1.65;color:#35463e;margin:0;max-width:none}
+.spec-card .tag-mini{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin-bottom:5px}
+.phase-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.phase-card{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent2);padding:16px 18px;min-width:0}
+.phase-card.break{border-left-color:var(--fail);background:#f7ece9}
+.phase-card h4{font-family:var(--display);font-size:15px;font-weight:750;margin:4px 0 7px;color:var(--ink)}
+.phase-card p{font-size:13.6px;line-height:1.64;color:#35463e;margin:0;max-width:none}
+.stress-box{background:#e7ebdf;border-left:4px solid var(--forest);padding:20px 24px;display:grid;gap:10px}
+.stress-box h3{margin:0;font-size:18px;color:var(--forest)}
+.stress-box p{font-size:14.5px;line-height:1.72;color:#2c3d35;margin:0;max-width:none}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rung .ctx{color:#41524a;font-size:13.8px;line-height:1.64;margin-top:6px;max-width:80ch}
+.sim-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.sim-presets{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}
+.sim-presets button{font-family:var(--mono);font-size:10.5px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:7px 10px;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.sim-presets button:hover{border-color:var(--forest2)}
+.sim-presets button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#f7f5ec}
+.sim-grid{display:grid;grid-template-columns:minmax(260px,.95fr) minmax(300px,1.25fr);gap:24px;align-items:start}
+.sim-controls{display:grid;gap:16px}
+.slider-row{background:var(--paper);border:1px solid var(--line);padding:13px 15px}
+.slider-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.slider-top label{font-family:var(--display);font-weight:700;font-size:14px;color:var(--ink)}
+.slider-top output{font-family:var(--mono);font-size:11px;color:var(--forest);font-weight:500}
+.slider-row input[type="range"]{width:100%;accent-color:var(--forest);cursor:pointer;margin:2px 0 6px}
+.slider-ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.sim-viz{display:grid;gap:14px;min-width:0}
+.sim-chartwrap{background:var(--paper);border:1px solid var(--line);padding:12px 12px 6px}
+.sim-bars{background:var(--paper);border:1px solid var(--line);padding:13px 15px;display:grid;gap:9px}
+.sim-bar-label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.stackbar{display:flex;height:14px;width:100%;background:#e4e8df;border-radius:1px;overflow:hidden}
+.stackbar span{height:100%;transition:width .12s ease}
+.sim-diag{border-left:3px solid var(--accent2);background:#ecefe8;padding:12px 14px;font-size:13.5px;line-height:1.6;color:#273931}
+.sim-diag b{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:3px;color:var(--forest)}
+.sim-diag.pass{border-left-color:var(--pass);background:#e5efe9}
+.sim-diag.fail{border-left-color:var(--fail);background:#f5e9e7}
+@media(max-width:850px){.spec-grid,.phase-strip,.sim-grid{grid-template-columns:1fr}}
+/* Full-width single-column prose layout */
+.grid2,.spec-grid,.bridge-head,.score-explainer{grid-template-columns:1fr!important}
+.bridge-head{gap:12px!important}
+.score-explainer{gap:8px!important}
+p,.essay p,.bridge-head p,.define p,.score-explainer p,.rung .t .learnt,.rung .ctx,.q{max-width:none!important}
+.lever-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.lever-grid .spec-card{padding:13px 15px}
+.lever-grid .spec-card h4{font-size:14px;margin-bottom:4px}
+.lever-grid .spec-card p{font-size:12.8px;line-height:1.52}
+.grid2-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid2-pair>*{min-width:0}
+@media(max-width:850px){.grid2-pair{grid-template-columns:1fr}}
+.regime-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0 24px}
+.regime-card{background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--accent2);padding:12px 13px;min-width:0}
+.regime-card h4{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--forest);margin:0 0 6px}
+.regime-card p{font-size:12.5px;line-height:1.52;color:#35463e;margin:0}
+.econ-sep{border-top:1px solid var(--line);padding-top:20px;margin-top:4px}
+.econ-table{background:var(--paper);border:1px solid var(--line);overflow-x:auto;margin-top:10px}
+.econ-table table{font-size:13.5px;line-height:1.55}
+.econ-table thead{background:#e7ebdf}
+.econ-table th{color:var(--forest);padding:11px 13px}
+.econ-table td{padding:12px 13px}
+.econ-table tbody tr:last-child td{border-bottom:0}
+@media(max-width:1050px){.regime-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:950px){.lever-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.lever-grid,.regime-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="side-index" aria-label="Report navigation">
+  <div>
+    <div class="brand-mark"></div>
+    <div class="brand">Report</div>
+  </div>
+  <div class="rail-caption">Report map</div>
+  <nav>
+    <a href="#top"><span>00</span> Overview</a>
+    <a href="#capability"><span>01</span> Capability</a>
+    <a href="#headroom"><span>02</span> Headroom</a>
+    <a href="#evidence-boundary"><span>03</span> Stress Testing</a>
+    <a href="#scale"><span>04</span> Scaling</a>
+  </nav>
+  <div class="rail-foot">LONG-HORIZON SWE<br>RL EVALUATION<br>HARBOR TASK PACK</div>
+</aside>
+<main class="wrap" id="top">
+
+<header>
+  <h1>Report</h1>
+  <div class="kpis" aria-label="Headline results">
+    <div><div class="num">0.11</div><div class="lab">Pass@1 ≤ 0.40</div></div>
+    <div><div class="num">3</div><div class="lab">3 tasks performed. Oracle = 1 and NOP = 0 on each.</div></div>
+    <div><div class="num">11/11</div><div class="lab">Harbor check criteria passed on every task.</div></div>
+    <div><div class="num">0</div><div class="lab">0 hard-constraint violations.</div></div>
+  </div>
+</header>
+
+<section class="executive-bridge" aria-labelledby="readout-title">
+  <div class="bridge-label">Overview</div>
+  <div class="bridge-head">
+    <h2 id="readout-title">The finding</h2>
+    <div class="finding-text">
+      <p>We set out to identify the tasks and areas where current frontier models fail by examining their performance through both a theoretical and an experimental lens. What appears to be lacking, even in current frontier models, is the ability to reach an objective over many steps on long-horizon tasks without having a validator, or being able to create a validator that quickly checks the output at every step along the way.</p>
+      <p>For optimisation problems without a definitive formula or a step-by-step checker, it is very hard for models to sweep systematically through the parameter space and reach a tight target objective.</p>
+      <p>A total of 9 trials were conducted across 3 tasks, and only 1 of them was able to meet the full cost and latency targets we had set. The gap found was not caused by an inability to ensure basic execution safety, but rather by the agent's inability to find among the most optimal policies to meet the final objectives.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACT I ================= -->
+<section class="act" id="capability">
+  <div class="acthead"><div class="actnum">I</div><div><h2>The capability</h2><div class="q">Define the capability you are targeting. What sub-domain did you target, and what led you to choose it?</div></div></div>
+
+  <div class="define">
+    <p><b>Capability:</b> We are trying to test the agent's ability to generate a solution to an optimisation problem that can work across varying regimes, where there are multiple dependent variables at play. To add another layer of complexity to this problem, we ensure that there is no direct recipe provided to the agent. The problem is designed such that the agent will find it difficult to build a synthesised checker that will validate its outputs quickly across each step. Moreover, its final objective's cutoff is set such that the agent will pass only if it has found a near-optimal solution.</p>
+  </div>
+
+  <div class="sub-stack">
+    <div class="panel">
+      <div class="sub-kicker">Sub-domain &amp; problem structure</div>
+      <h3>Autonomous Cloud Fleet Scheduling &amp; Autoscaling</h3>
+      <p>The environment (<span class="mono">/app/fleetsim</span>) is set up as a <strong>9-hour day (32,400 s, plus a 1–2 hour grace period)</strong> with <strong>1-second ticks</strong> happening at every instant and up to <strong>300 VMs</strong> alive at once. Upfront at <span class="mono">t = 0</span>, decisions need to be made about whether to reserve VMs (<span class="mono">reservations()</span>), how many to reserve, and which machine types (<span class="mono">std-*</span>, or also <span class="mono">mem-*</span> in the memory-heavy task), which fixes their upfront CPU and memory capacity for the entire run. At <span class="mono">t = 0</span>, a single policy (<span class="mono">/app/policy</span>) must already be fixed, which will deterministically make all the remaining decisions across the day: as the flow of incoming tasks rises or drops over the 9 hours, the policy calls <span class="mono">decide(now, view)</span> every second to add or shut down on-demand and spot VMs (<span class="mono">Provision</span> / <span class="mono">Terminate</span>) and assign waiting jobs (<span class="mono">Place</span>), seeing only the present state.</p>
+      <p>The only additional information the agent has about each task's cloud economy is reflected in its docs, catalogue, and sample data: specifically, whether the incoming traffic is <strong>memory-heavy</strong> (<span class="mono">fleet-frontier-memheavy</span>), <strong>bursty and short-job heavy</strong> (<span class="mono">fleet-frontier-bursty</span>), or a <strong>balanced mix</strong> (<span class="mono">fleet-autoscaler-frontier</span>). Along with this, the agent is exposed to <strong>5 visible sample traces</strong> (<span class="mono">/app/traces/</span>), where each trace shows one of the 5 regimes on its own: <em>steady</em> flow, <em>diurnal</em> waves, <em>burst_storms</em>, a mid-day <em>class_shift</em> (CPU-heavy to memory-heavy), and <em>restricted_surge</em>. From those 5 single-regime traces (each taking ~30–70 s to simulate), the agent has to build a policy that generalises across all 5 regimes so that when evaluated on <strong>6 hidden traces (<span class="mono">h1</span>–<span class="mono">h6</span>)</strong> combining 2 to 4 regimes simultaneously, it still meets every cost, latency, and safety target.</p>
+      <p>Ultimately, the two final objectives involve finding a balance that minimises both total cost and p95 latency while meeting every hard safety constraint.</p>
+      <div class="pill-row">
+        <span class="chip">9h horizon · 1s ticks</span>
+        <span class="chip">max 300 VMs</span>
+        <span class="chip">5 job classes · 5 regimes</span>
+        <span class="chip">~30–70s per trace</span>
+        <span class="chip">binary pass: all 6 checks × 6 hidden traces</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>The 6 coupled levers</h3>
+      <div class="lever-grid">
+        <div class="spec-card amber">
+          <div class="tag-mini">Lever 1 · t = 0</div>
+          <h4>Reserved capacity</h4>
+          <p>Reserve VMs at <strong>0.55×–0.65×</strong> the cost with no boot wait, but they stay running and are paid for all 9+ hours regardless of whether or not they are actually used.</p>
+        </div>
+        <div class="spec-card amber">
+          <div class="tag-mini">Lever 2 · Risk</div>
+          <h4>Spot VMs</h4>
+          <p>Roughly half the price, but can be randomly reclaimed mid-job, potentially wiping progress and hurting cost &amp; p95.</p>
+        </div>
+        <div class="spec-card">
+          <div class="tag-mini">Lever 3 · Billing</div>
+          <h4>On-demand &amp; boot lag</h4>
+          <p>On-demand VMs come with a boot delay of <strong>90–360 s</strong> and are billed for a minimum of <strong>10 minutes</strong> (per started 10-minute block).</p>
+        </div>
+        <div class="spec-card">
+          <div class="tag-mini">Lever 4 · Speed</div>
+          <h4>Threading &amp; contention</h4>
+          <p>Each extra thread speeds a job up less than the last (e.g., 2 threads are less than twice as fast as 1) while still using extra CPU and RAM, and oversubscribing a VM's cores cuts throughput by <strong>10%</strong>.</p>
+        </div>
+        <div class="spec-card">
+          <div class="tag-mini">Lever 5 · Safety</div>
+          <h4>Memory ramp &amp; zero OOM</h4>
+          <p>A job's memory usage ramps from 70% to 100% of its peak with <strong>0%–6%</strong> jitter, so setting <span class="mono">mem_limit</span> too low causes an OOM kill and forces a restart.</p>
+        </div>
+        <div class="spec-card">
+          <div class="tag-mini">Lever 6 · Security</div>
+          <h4>5 classes &amp; isolation</h4>
+          <p>Jobs arrive in five classes, and isolated security tenants (<span class="mono">sec-01..05</span>) cannot share a VM with any other tenant until the machine is completely free.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="tradeoff-playground">
+      <div class="sim-head">
+        <div>
+          <div class="sub-kicker">Interactive trade-off explorer · illustrative (not to scale)</div>
+          <h3 style="margin-bottom:4px">Pull any lever and watch the others fight back</h3>
+        </div>
+        <span class="chip" id="sim-badge">3 / 3 regimes inside target</span>
+      </div>
+
+      <div class="sim-presets" id="sim-presets" role="group" aria-label="Trade-off presets">
+        <button type="button" data-preset="frontier" aria-pressed="true">Balanced frontier (Oracle-like)</button>
+        <button type="button" data-preset="squeeze">Squeeze cost (FM2 · like 3zTneJy)</button>
+        <button type="button" data-preset="underrsv">Under-reserve (FM3 · like BgNipqC)</button>
+        <button type="button" data-preset="overspot">Over-use spot (FM3 · like RpLUqAD)</button>
+        <button type="button" data-preset="nospot">No spot + over-reserve (like hw5EZVq)</button>
+      </div>
+
+      <div class="sim-grid">
+        <div class="sim-controls">
+          <div class="slider-row">
+            <div class="slider-top">
+              <label for="sl-rsv">1. Reserved VMs committed at t = 0</label>
+              <output id="val-rsv">54%</output>
+            </div>
+            <input id="sl-rsv" type="range" min="0" max="100" value="54">
+            <div class="slider-ends"><span>Low (surge bills ↑)</span><span>High (storm idle waste ↑)</span></div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top">
+              <label for="sl-spot">2. Spot VM aggressiveness</label>
+              <output id="val-spot">48%</output>
+            </div>
+            <input id="sl-spot" type="range" min="0" max="100" value="48">
+            <div class="slider-ends"><span>None (cost ↑)</span><span>Long jobs on spot (reclaims ↑↑)</span></div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top">
+              <label for="sl-spd">3. Threading &amp; scale-up aggressiveness</label>
+              <output id="val-spd">54%</output>
+            </div>
+            <input id="sl-spd" type="range" min="0" max="100" value="54">
+            <div class="slider-ends"><span>Frugal / wait (p95 ↑)</span><span>Max threads / boot fast (cost ↑)</span></div>
+          </div>
+
+          <div class="sim-diag pass" id="sim-diag">
+            <b>Sweet spot</b>
+            All three workload shapes stay inside the green pass zone at once, balancing reserved base, safe short-job spot usage, and moderate threading.
+          </div>
+        </div>
+
+        <div class="sim-viz">
+          <div class="sim-chartwrap">
+            <svg id="sim-svg" viewBox="0 0 460 285" style="width:100%;height:auto;display:block" role="img" aria-label="Interactive cost versus p95 latency trade-off plot"></svg>
+          </div>
+          <div class="sim-bars">
+            <div class="sim-bar-label"><span>Where the dollar bill goes (All-4 combined)</span><span id="sim-cost-readout">Cost 93% · p95 93%</span></div>
+            <div class="stackbar" aria-label="Cost composition bar">
+              <span id="seg-rsv" style="background:var(--forest);width:45%" title="Reserved (sunk)"></span>
+              <span id="seg-od" style="background:var(--budget);width:35%" title="On-demand"></span>
+              <span id="seg-spot" style="background:var(--accent2);width:15%" title="Spot compute"></span>
+              <span id="seg-waste" style="background:var(--fail);width:5%" title="Spot reclaim waste"></span>
+            </div>
+            <div class="legend" style="margin-top:2px;gap:12px;font-size:10px">
+              <span><span class="dot" style="background:var(--forest)"></span>Reserved (sunk)</span>
+              <span><span class="dot" style="background:var(--budget)"></span>On-demand</span>
+              <span><span class="dot" style="background:var(--accent2)"></span>Spot</span>
+              <span><span class="dot" style="background:var(--fail)"></span>Reclaim waste</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="sub-kicker">Workload regimes &amp; cloud economies</div>
+      <h3>Five traffic regimes combined into three distinct tasks</h3>
+      <div class="regime-grid">
+        <div class="regime-card">
+          <h4>steady</h4>
+          <p>Constant, even background traffic across regular job classes all day, with no isolated tenants.</p>
+        </div>
+        <div class="regime-card">
+          <h4>diurnal</h4>
+          <p>A day-and-night wave with quiet edges and busy midday peaks, testing whether the policy scales without over-reserving.</p>
+        </div>
+        <div class="regime-card">
+          <h4>burst_storms</h4>
+          <p>Lighter steady background broken up by sudden floods of short jobs, where idle reservations and slow boots get expensive.</p>
+        </div>
+        <div class="regime-card">
+          <h4>class_shift</h4>
+          <p>A mid-day switch from compute-heavy jobs to memory-heavy jobs, forcing the fleet to move toward high-memory VMs.</p>
+        </div>
+        <div class="regime-card">
+          <h4>restricted_surge</h4>
+          <p>Isolated security tenants trickling in all day with periodic surges, needing right-sized VMs that cannot be shared.</p>
+        </div>
+      </div>
+
+      <div class="econ-sep">
+        <div class="sub-kicker" style="margin-bottom:4px">Three distinct cloud economies</div>
+        <div class="econ-table"><table>
+          <thead><tr><th>Task</th><th>Workload &amp; fleet economy</th><th>Spot &amp; reserved rules</th><th>Tuned oracle strategy</th></tr></thead>
+          <tbody>
+            <tr><td><span class="mono">fleet-autoscaler-frontier</span></td><td>~22k–33k jobs/trace; balanced mix; 90–200 s boots; 1 h grace</td><td>Spot <strong>40 min</strong>; <span class="mono">std-*</span> reserved at <strong>0.55×</strong></td><td><span class="mono">16× std-8</span> reserved; 4 regular classes on spot ≤1,500 s</td></tr>
+            <tr><td><span class="mono">fleet-frontier-memheavy</span></td><td>~3.8k–5.2k long, 12–40 GB RAM jobs; adds <span class="mono">mem-32</span>; 2 h grace</td><td>Spot <strong>90 min</strong>; <strong><span class="mono">std-*</span> &amp; <span class="mono">mem-*</span></strong> at <strong>0.60×</strong></td><td><span class="mono">8× mem-16 + 8× std-8</span>; keep <span class="mono">mem_heavy</span> off spot</td></tr>
+            <tr><td><span class="mono">fleet-frontier-bursty</span></td><td>~24k–33k short/IO jobs; intense storms; <strong>slower 100–360 s boots</strong></td><td>Spot <strong>15 min</strong>; <span class="mono">std-*</span> reserved at <strong>0.65×</strong></td><td><span class="mono">8× std-8</span>; only <span class="mono">burst_short</span> &amp; <span class="mono">io_bound</span> on spot ≤600 s</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h3>How I narrowed down to this sub-domain</h3>
+    <div class="essay">
+      <p>The sub-domain I chose came about after creating a hypothesis of where I might be able to find headroom. This hypothesis came from figuring out what frontier models were good at and what they struggled with.</p>
+      <p>A year ago, continuing long tasks that exceeded the context window size was a persistent issue, which has largely been addressed now. One of the approaches to improving agent performance was to encourage agents to verify what they were doing as they went along, rather than trying to one-shot everything (and avoiding context-window exhaustion in the process). This involved explicitly recording the various steps an agent took to reach its final objective.</p>
+      <p>This was interesting, and it led me to conclude that when a model is able to follow a step-by-step process and validate its actions at every step, it becomes significantly better at solving problems.</p>
+      <p>Another observation from more recent blogs was that experimental design, which typically involves multiple steps, was something even frontier models struggled with. Experimental design requires creating new workflows, whereas models tend to rely on existing patterns and information rather than generating entirely new methods that have not been explored before.</p>
+      <p>Another paper presented an interesting hierarchy of what makes an agent good, and what makes it struggle. The hierarchy looked something like this:</p>
+      <ol class="hier">
+        <li>Tool calling.</li>
+        <li>Decision-making based on context.</li>
+        <li>Adaptability.</li>
+        <li>Groundedness.</li>
+        <li>Common sense.</li>
+      </ol>
+      <p>Common sense, being the most difficult aspect, is perhaps dependent on deeper reasoning capabilities. If AI models tend to rely on existing patterns of thought and established schools of reasoning, rather than consistently generating genuinely new ideas, then their reasoning capabilities may still be limited.</p>
+      <p>Groundedness ties back to the validation aspect. If an agent has a deterministic way of validating its output, it can iteratively improve its performance. However, when there is no reliable way to verify intermediate steps, and success can only be evaluated against the final objective, the problem becomes considerably harder.</p>
+      <p>Interestingly, adaptability can sometimes work against groundedness. When a model makes a mistake, it may reroute and try another strategy, but this can lead it further away from the ground truth it is supposed to achieve.</p>
+      <p>Putting these observations together allowed me to start forming hypotheses about the kinds of problems frontier models might struggle with. The SWE-Marathon work supplemented these hypotheses by illustrating task families across different domains and the ways in which agents fail on them.</p>
+      <p>I noticed a similar pattern: when an AI model is not able to quickly validate each step as it goes, it struggles.</p>
+      <p>I think what makes this particularly difficult is the presence of multiple variables, where the model has to navigate trade-offs while simultaneously satisfying hard constraints. Finding an optimal solution under these conditions is genuinely difficult, involves multiple steps, and requires more than simply following an existing workflow.</p>
+      <p>I wanted to see whether a model could actually solve this kind of problem, which is why I chose a sub-domain involving multiple variables, hard constraints, and a strict level of performance that needed to be achieved. I eventually gravitated towards autonomous infrastructure capabilities.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3>E1–E4 and what each experiment taught</h3>
+    <div class="ladder">
+      <div class="rung"><div class="n">E1</div><div class="t"><b>Training/serving skew with an explicit spec</b><span>The objective was to ensure that the training and serving repos did not drift from one another. Nine bugs were planted across the training and serving repos, and a written feature specification was provided.</span><div class="learnt"><b>Learnt:</b> An explicit specification acts as a step-by-step validator. Sonnet was able to fix all 9 bugs immediately.</div></div><span class="chip ok">solved · 10 calls</span></div>
+      <div class="rung"><div class="n">E2</div><div class="t"><b>Feature recovery from a statistical profile only</b><span>The agent had to reconstruct around 20 features of a frozen credit model using only raw data, where no specifications were provided, but precise summary statistics of each of those features were given.</span><div class="learnt"><b>Learnt:</b> Summary statistics still served as an exact, step-by-step validator. Sonnet was able to build a profile checker and sweep across all possibilities until every column matched.</div></div><span class="chip ok">solved · 16 calls</span></div>
+      <div class="rung"><div class="n">E3</div><div class="t"><b>Six models on one shared library</b><span>Six frozen models existed on one shared codebase, and they had conflicting rules. Fixing the six frozen models meant adhering to these conflicting rules across a large repository.</span><div class="learnt"><b>Learnt:</b> Despite having no explicit specifications, a validator was built very easily by the model so that it could check itself at every step. Even though it was a big problem across a large repository, Sonnet was still able to solve it without much issue and implement every documented rule cleanly.</div></div><span class="chip ok">solved · 40 calls</span></div>
+      <div class="rung final" style="align-items:center"><div class="n">E4</div><div class="t"><b>Fleet Frontier ×3: slow 1s simulations, spot &amp; t = 0 reservations, 1.02× tuned oracle</b></div><span class="chip no" style="background:#f8e2df;font-weight:600">1 of 9 passed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACT II ================= -->
+<section class="act" id="headroom">
+  <div class="acthead"><div class="actnum">II</div><div><h2>The headroom</h2><div class="q">Defend the headroom. What failure modes did you identify, and what in the trajectories leads you there?</div></div></div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Retained task</th><th>Oracle</th><th>Nop</th><th>Hidden workloads passed (of 18)</th><th>Sonnet trials passed</th></tr></thead>
+    <tbody>
+      <tr><td><span class="mono">fleet-autoscaler-frontier</span></td><td class="n">1</td><td class="n">0</td><td class="n">3 / 18 (0, 0, 3)</td><td><span class="chip no">0 / 3</span></td></tr>
+      <tr><td><span class="mono">fleet-frontier-memheavy</span></td><td class="n">1</td><td class="n">0</td><td class="n">6 / 18 (1, 4, 1)</td><td><span class="chip no">0 / 3</span></td></tr>
+      <tr><td><span class="mono">fleet-frontier-bursty</span></td><td class="n">1</td><td class="n">0</td><td class="n">10 / 18 (6, 1, 3)</td><td><span class="chip mid">1 / 3</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Cross-task check: running any task's tuned oracle parameters on the other two tasks fails 6/6 hidden workloads, showing that each task has its own distinct cloud economy.</p>
+
+  <div class="score-explainer" aria-label="How to interpret task-level reward">
+    <div class="section-label">How to read the score</div>
+    <p>We conduct <strong>3 tasks</strong>; each task consists of <strong>3 trials</strong>, and each trial consists of <strong>6 workloads</strong>. A trial passes only when all 6 of the workloads within that trial pass. The <strong>54 dots</strong> represented here are workload-level outcomes. Although a number of successful dots appear, their corresponding trial may or may not have been rewarded a score of 1.</p>
+  </div>
+
+  <div class="panel">
+    <h3>All 54 held-out results against the budget line</h3>
+    <p class="small">Each row on the y-axis represents one of the 9 trials conducted (labelled by task and trial ID), and each dot on that row is one of its 6 held-out workloads. The x-axis shows cost relative to that workload's budget, where the amber line is 0% (right of the line means over budget). A red ring around a dot means p95 latency also broke its SLO.</p>
+    <div class="chartbox"><svg id="dots" role="img" aria-label="Dot plot of cost relative to budget for 54 trial-workload results"></svg></div>
+    <div class="legend"><span><span class="dot" style="background:var(--pass)"></span>workload passed</span><span><span class="dot" style="background:var(--fail)"></span>workload failed</span><span><span class="dot" style="border:2px solid var(--fail);background:transparent"></span>p95 over SLO</span><span><span class="dot" style="background:var(--budget)"></span>budget line</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="sub-kicker">Inside the nine submitted trajectories</div>
+    <h3>What Sonnet 5.5 actually did: a consistent three-phase arc</h3>
+    <div class="phase-strip">
+      <div class="phase-card">
+        <div class="tag-mini">Phase 1 · Steps 1–5 (~3 min)</div>
+        <h4>Instant rule mastery</h4>
+        <p>All 9 trials read both docs (<span class="mono">fleetsim.md</span> and <span class="mono">workloads.md</span>) along with <span class="mono">fleetsim/model.py</span>, <span class="mono">catalog.py</span>, and <span class="mono">engine.py</span>. Each trial was immediately able to extract the exact peak-memory jitter, speedup curves, 10-minute billing blocks, and isolation rules.</p>
+      </div>
+      <div class="phase-card">
+        <div class="tag-mini">Phase 2 · Steps 5–20 (~15 min)</div>
+        <h4>Safe policy + custom tooling</h4>
+        <p>In every trial, the agent built a policy that met all the hard constraints very quickly (0 OOMs, 0 isolation violations, 0 invalid actions, 100% completion). <strong>7 of 9</strong> wrote Python test harnesses that skipped the subprocess overhead, and <strong>8 of 9</strong> wrote synthetic combined-regime trace generators to help test their performance across the 6 hidden traces.</p>
+      </div>
+      <div class="phase-card break">
+        <div class="tag-mini" style="color:var(--fail)">Phase 3 · Steps 20–115 (~90 min)</div>
+        <h4>The optimisation wall</h4>
+        <p>The steps that followed involved the agent trying to manage all the interacting levers that depended on one another to reach an objective matching the oracle's performance, pushing for better and better performance across every next step. <strong>7 of 9</strong> ran out the 2-hour clock still tuning, <strong>1</strong> gave up early at 61 min, and only <strong>1</strong> (<span class="mono">DcNpLrN</span>, 98 min) converged cleanly and generalised 6/6.</p>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h3>Failure modes and the trajectory evidence</h3>
+    <div class="fm">
+      <div class="panel"><h3><span class="tag">FM1</span>Falls short of the frontier by a few percentage points</h3>
+        <p>Each agent was exposed to five visible single-regime traces. Even the trials that eventually passed those five traces still struggled to close the final few percentage points on unseen combinations of all the regimes.</p>
+        <div class="evid">memheavy · hw5EZVq: passed 4/6, missed h1 by $0.0033 ($171.9333 vs $171.93) and h4 by +4.0%<br>frontier · Drn8hrc: passed h1–h3, missed h4 (+1.3%), h5 (+4.4%), and h6 (+1.0%)<br>bursty · xobde7D: passed h1–h3, missed h4 (+8.6%), h5 (+6.4%), and h6 (+5.6%)<br>memheavy · vMrNVM2: missed h5 by +0.3% and h1 by +3.7%</div></div>
+      <div class="panel"><h3><span class="tag">FM2</span>Trades one target against the other</h3>
+        <p>Each agent needs to balance two coupled objectives: cost and p95 latency. As cost drops, p95 latency tends to rise, and as latency drops, cost rises, so finding the right balance between the two is the real goal. Across trials, agents consistently favoured one metric over the other (either pushing latency down without controlling budget, or squeezing cost while letting p95 latency break its SLO), rather than converging on a balanced joint solution.</p>
+        <div class="evid">frontier · 3zTneJy: cost under budget on 5/6 (−10.3% to +0.1%), but p95 over SLO on all 6 (h1: 1070 vs 726 s; h5: 721 vs 460 s)<br>frontier · 8BqRZb4: missed both ways: p95 over SLO on h1–h4 (798/726, 569/529, 587/581, 538/525 s) and cost over budget on h5 (+17.0%) &amp; h6 (+7.7%)</div></div>
+      <div class="panel"><h3><span class="tag">FM3</span>Misjudges intertemporal levers whose cost arrives hours later</h3>
+        <p>The oracle made simple, disciplined choices on spot VMs (for instance, restricting spot to short and I/O-bound work on bursty workloads and keeping long memory-heavy jobs off spot) alongside right-sized t = 0 reservations. Agents did not consistently reach that same balance, either avoiding spot entirely (even on short I/O-bound work) or overexposing long-running jobs to spot VMs, losing progress on random reclaims and failing to recover.</p>
+        <div class="evid">under-reserved: bursty · BgNipqC ($10.8 vs oracle $17.3; cost +17.5% to +37.9%) · bursty · xobde7D ($14.3 vs $17.3)<br>no spot used: memheavy · yPhKrVS ($42 vs $63, 0 spot) · memheavy · hw5EZVq ($79 vs $63, 0 spot)<br>spot over-exposure: frontier · 8BqRZb4 (126–163 preempts on h1/h5/h6 vs oracle 44–87) · pre-submission probe RpLUqAD ($15.05 vs $30.10, 108–482 preempts)</div></div>
+      <div class="panel"><h3><span class="tag">FM4</span>Poor search efficiency under slow feedback: times out or quits early</h3>
+        <p>Calling the official CLI creates a separate second process where JSON messages are sent back and forth 32,400+ times per trace, which slows down experimentation substantially. Two of the nine trials (<span class="mono">BgNipqC</span> and <span class="mono">yPhKrVS</span>) never built an in-process test script to cut down waiting time, and seven of the nine trials ultimately ran out the full 2-hour clock still sweeping parameters. Separately, two runs gave up voluntarily with time still left on the clock (<span class="mono">memheavy · vMrNVM2</span> at 61 minutes and the pre-submission <span class="mono">frontier</span> probe <span class="mono">RpLUqAD</span> at 83 minutes), admitting they did not have a design that would pass all five visible traces.</p>
+        <div class="evid">no in-process harness: bursty · BgNipqC (102 calls, 120 min) · memheavy · yPhKrVS (49 calls, 120 min; oscillated reserve $35 → $85 → $81 → $65 → $42)<br>timed out still sweeping: 7 of 9 submitted trials hit 120 min (3zTneJy, 8BqRZb4, Drn8hrc, BgNipqC, xobde7D, yPhKrVS, hw5EZVq)<br>voluntary early quits: memheavy · vMrNVM2 (61 min, "don't have a design that will" pass all 5 visible traces) · pre-submission frontier probe RpLUqAD (83 min)</div></div>
+    </div>
+  </div>
+
+  <div class="grid2-pair">
+    <div class="panel">
+      <h3>Why these are model failures, not task defects</h3>
+      <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:6px">
+        <li>The oracle is exposed to separate combined-regime training traces, and after searching the parameter space it passes 6 out of 6 held-out workloads on every task. Sonnet itself also passes 1 of the 9 trials in its entirety within 98 minutes (<span class="mono">DcNpLrN</span>). Both reflect that the problem is solvable.</li>
+        <li>Each agent is exposed to 5 visible traces covering the individual regimes, and we ensure all 6 held-out traces are strictly combinations of the same regimes already present in those 5 visible traces.</li>
+        <li>The verifier recorded 0 timeouts and runs deterministically, and no API, module, or permission errors occurred in any trajectory, indicating that every failure was a true model failure rather than a task defect.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Why the verifier cannot be gamed</h3>
+      <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:6px">
+        <li>Once the agent finishes working on the 5 visible traces, the policy it produces becomes fixed and cannot change; the verifier then runs that fixed policy on the 6 held-out traces, which are only introduced after the agent stops.</li>
+        <li>During grading, the verifier runs its own clean copy of the simulator and isolates the agent's policy so it cannot edit the simulator, read the hidden trace files, or peek at future arrivals, budgets, or reclaim times. It only sees the current state each tick, and any invalid action fails the trace.</li>
+        <li>The verifier has no internet access and makes no model calls, and the built-in Harbor check passes 11/11 on all three tasks.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stress-box" id="evidence-boundary">
+    <div class="sub-kicker" style="margin:0;color:var(--forest)">Timeout audit</div>
+    <h3>Stress Testing</h3>
+    <p>An honest inspection of the early-to-late timestamps in the 7 timed-out trials shows that 2 of those trials (<span class="mono">Drn8hrc</span> and <span class="mono">hw5EZVq</span>) were consistently improving as time passed and finished right near the frontier objectives we had set for them. By contrast, the other 6 failed trials showed no clear path to the frontier. Even if we assume both of the closest near-miss trials would have reached the frontier objective had we given them more time or dedicated cores, it would still be only <strong>3 out of 9 trials (33.3%)</strong> passing, which still demonstrates headroom under the <strong>≤ 40%</strong> definition given. Moreover, converging efficiently inside a bounded experiment budget is itself part of the experimental-design capability being measured.</p>
+  </div>
+
+</section>
+
+<!-- ================= ACT III ================= -->
+<section class="act" id="scale">
+  <div class="acthead"><div class="actnum">III</div><div><h2>Scaling to 1,000 tasks</h2><div class="q">How will you scale while keeping production quality? Data sources, augmentation, parallel infrastructure, QA loop.</div></div></div>
+
+  <p>At the moment, we have 4 dynamic regimes (<span class="mono">diurnal</span>, <span class="mono">burst_storms</span>, <span class="mono">class_shift</span>, <span class="mono">restricted_surge</span>), which only yield 11 unique combinations (2- to 4-way combinations) per cloud economy. Creating <strong>1,000 genuinely distinct, production-grade tasks</strong> requires solving three things: (1) expanding the task space using real data sources and augmentation, (2) scaling 1,000 tasks in parallel and doing so efficiently, and (3) enforcing a closed-loop QA pipeline that ensures robustness before any task ships.</p>
+
+  <div class="pipe" aria-label="Production pipeline">
+    <div><b style="margin:0">1. Source &amp; sample</b></div>
+    <div><b style="margin:0">2. Augment</b></div>
+    <div><b style="margin:0">3. Tune oracle</b></div>
+    <div><b style="margin:0">4. Cheap checks (CPU)</b></div>
+    <div><b style="margin:0">5. Model tests</b></div>
+    <div><b style="margin:0">6. Review &amp; ship</b></div>
+  </div>
+
+  <div class="panel">
+    <div class="sub-kicker">Part 1 · Moving past 11 regime combinations</div>
+    <h3>Generating 1,000 distinct tasks: data sources + data augmentation</h3>
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <h4 style="font-family:var(--display);margin:0 0 8px;font-size:15px">External data sources</h4>
+        <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:7px">
+          <li><strong>Public production cluster traces:</strong> Instead of hand-coding five curves, datasets containing real-world arrival shapes over long periods of time (such as Google Borg, Alibaba Cluster Trace, and Azure VM and Functions) let us model how jobs actually arrive in production.</li>
+          <li><strong>Public cloud price and hardware sheets:</strong> AWS, GCP, and Azure catalogues supply real on-demand, spot, and reserved spreads with their own billing block sizes, boot delays, and empirical spot preemption rates.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-family:var(--display);margin:0 0 8px;font-size:15px">Data augmentation</h4>
+        <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:7px">
+          <li><strong>Richer regime recombination:</strong> Right now we only play with four dynamic regimes. We can expand these to include weekend/weekday shifts, multi-tenant bursts, cascading retries, and other fresh combinations across varied load scales and class mixes.</li>
+          <li><strong>Economic and constraint perturbations:</strong> We can vary spot lifetimes, reservation discounts, and boot times, and layer harder rules such as tenant fairness quotas, multi-region rules, and per-job deadlines.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="sub-kicker">Part 2 · Scalable oracle tuning &amp; staged execution</div>
+    <h3>How oracle search and model testing scale across 1,000 tasks</h3>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="tag-mini">Step 3 · Scalable automated oracle search</div>
+        <h4>Search-tuning 1,000 oracles without hand-crafting</h4>
+        <p>Every task uses one reusable policy template containing the knobs for spot cut-offs, reservation counts, target runtimes, look-ahead windows, and VM types. Each task's oracle is run independently and in parallel across CPU workers, using automated coordinate descent (or a Bayesian or evolutionary search as more levers are added) on a separate combined-regime training split to find a strong operating point. We warm-start from the closest existing cloud economy and prune any candidate that triggers a safety violation on its first trace. The winning policy serves as the oracle, and each trace's target is then calibrated to <strong>1.02× the oracle's cost</strong> and <strong>1.05× its p95 latency</strong>.</p>
+      </div>
+      <div class="spec-card amber">
+        <div class="tag-mini">Fail-fast staged filtering</div>
+        <h4>Spend model compute only on verified tasks</h4>
+        <p>Before launching a complete task with all of its trials, we first run all the cheap CPU gates (ensuring solvability, baseline ladder separation, fairness, determinism, and anti-duplication) followed by a single-trial screen. This helps discard trivially easy or defective candidates early, weeding out weak tasks before expanding to full <span class="mono">-k 5</span> model trials, so model evaluation scales cleanly across 1,000 tasks.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="sub-kicker">Part 3 · Production quality assurance</div>
+    <h3>The closed-loop 6-gate QA pipeline</h3>
+    <div class="gate"><span class="k">gate 1</span><span><strong>Solvability &amp; baseline ladder (CPU):</strong> The oracle must score 1, and the nop must score 0 on every held-out workload. Additionally, a plethora of trivial, naive policies (such as no-reserve, no-spot, and untuned baselines) must fail, proving the targets genuinely reward true frontier optimisation.</span></div>
+    <div class="gate"><span class="k">gate 2</span><span><strong>Fairness &amp; doc-code sync (CPU):</strong> In order to ensure fairness, an agent must always be exposed to every regime it will encounter in its hidden tests: not every combination, but each regime at least once. In practice, this is enforced by an automated coverage check verifying that every job class, numeric range, tenant type, and regime in the held-out traces also appears in the visible traces and docs. Additionally, instead of typing numbers by hand into documents, a script auto-generates those numbers directly from the simulator code so the documents and code never disagree.</span></div>
+    <div class="gate"><span class="k">gate 3</span><span><strong>Determinism &amp; anti-gaming (CPU):</strong> Once fixed, a policy must always lead to the same result upon encountering the same trace; to ensure determinism, we run the exact same policy twice on the same trace (across hash seeds) and confirm the scores match identically. For anti-gaming, automated scripts intentionally try to cheat (such as editing <span class="mono">/app/fleetsim</span> or reading <span class="mono">/tests</span> as the non-root <span class="mono">agent</span> user) to verify that the grader blocks every attempt, in addition to the built-in Harbor check passing 11/11.</span></div>
+    <div class="gate"><span class="k">gate 4</span><span><strong>Anti-duplicate filter (CPU, pre-probe):</strong> An oracle tuned for one task should not perform well across other tasks with different cloud economies. If a task's oracle passes another task's held-out workloads, that candidate is a near-duplicate and must be dropped before spending any model compute.</span></div>
+    <div class="gate"><span class="k">gate 5</span><span><strong>Difficulty &amp; headroom check (Model):</strong> It is important that easily solvable tasks are not included, nor tasks solved 0% of the time due to something broken or noisy, as neither provides a meaningful RL learning signal. Therefore, tasks are checked against the headroom threshold (pass@1 ≤ 40%, targeting the ~10%–40% band), and out-of-band tasks loop back to adjust the difficulty dials (budget slack, trace length, or lever count) before re-testing.</span></div>
+    <div class="gate"><span class="k">gate 6</span><span><strong>Automated triage + stratified human audit:</strong> 100% of crashes, timeouts, and verifier anomalies are flagged by automated triage. Human researchers then review a stratified random sample of 5%–10% of failed trajectories per batch to confirm whether the failures reflect genuine task difficulty. If any edit is made to a task, it must start from the beginning with automatic oracle, nop, and probe gate reruns.</span></div>
+  </div>
+</section>
+</main>
+
+<script>
+const TRIALS = [{"task": "fleet-autoscaler-frontier", "trial": "3zTneJy", "reward": "0", "calls": 90, "minutes": 120, "traces": [["FAIL", "h1", 102.186, 113.93, 1070, 726], ["FAIL", "h2", 40.1493, 44.38, 587, 529], ["FAIL", "h3", 64.4347, 64.38, 670, 581], ["FAIL", "h4", 52.1947, 57.18, 619, 525], ["FAIL", "h5", 51.8893, 53.48, 721, 460], ["FAIL", "h6", 68.8593, 70.85, 546, 520]]}, {"task": "fleet-autoscaler-frontier", "trial": "8BqRZb4", "reward": "0", "calls": 69, "minutes": 120, "traces": [["FAIL", "h1", 107.346, 113.93, 798, 726], ["FAIL", "h2", 42.096, 44.38, 569, 529], ["FAIL", "h3", 62.138, 64.38, 587, 581], ["FAIL", "h4", 55.9227, 57.18, 538, 525], ["FAIL", "h5", 62.576, 53.48, 455, 460], ["FAIL", "h6", 76.306, 70.85, 500, 520]]}, {"task": "fleet-autoscaler-frontier", "trial": "Drn8hrc", "reward": "0", "calls": 87, "minutes": 120, "traces": [["PASS", "h1", 104.796, 113.93, 690, 726], ["PASS", "h2", 42.526, 44.38, 508, 529], ["PASS", "h3", 63.7847, 64.38, 535, 581], ["FAIL", "h4", 57.9247, 57.18, 485, 525], ["FAIL", "h5", 55.8427, 53.48, 424, 460], ["FAIL", "h6", 71.5693, 70.85, 478, 520]]}, {"task": "fleet-frontier-bursty", "trial": "DcNpLrN", "reward": "1", "calls": 76, "minutes": 98, "traces": [["PASS", "h1", 34.6087, 37.81, 452, 515], ["PASS", "h2", 26.0287, 26.73, 443, 499], ["PASS", "h3", 34.3643, 36.01, 459, 508], ["PASS", "h4", 32.24, 34.37, 400, 402], ["PASS", "h5", 32.0953, 32.44, 458, 509], ["PASS", "h6", 36.082, 38.98, 468, 533]]}, {"task": "fleet-frontier-bursty", "trial": "BgNipqC", "reward": "0", "calls": 102, "minutes": 120, "traces": [["FAIL", "h1", 44.4267, 37.81, 426, 515], ["PASS", "h2", 22.5883, 26.73, 430, 499], ["FAIL", "h3", 43.1, 36.01, 426, 508], ["FAIL", "h4", 47.3817, 34.37, 375, 402], ["FAIL", "h5", 41.1533, 32.44, 423, 509], ["FAIL", "h6", 47.0717, 38.98, 436, 533]]}, {"task": "fleet-frontier-bursty", "trial": "xobde7D", "reward": "0", "calls": 115, "minutes": 120, "traces": [["PASS", "h1", 36.8467, 37.81, 437, 515], ["PASS", "h2", 23.5317, 26.73, 431, 499], ["PASS", "h3", 35.6417, 36.01, 428, 508], ["FAIL", "h4", 37.33, 34.37, 374, 402], ["FAIL", "h5", 34.52, 32.44, 431, 509], ["FAIL", "h6", 41.1467, 38.98, 439, 533]]}, {"task": "fleet-frontier-memheavy", "trial": "yPhKrVS", "reward": "0", "calls": 49, "minutes": 120, "traces": [["FAIL", "h1", 181.976, 171.93, 2470, 2517], ["FAIL", "h2", 151.1893, 129.46, 2249, 2384], ["PASS", "h3", 152.8253, 156.55, 2288, 2422], ["FAIL", "h4", 135.4053, 126.0, 2306, 2417], ["FAIL", "h5", 196.476, 174.79, 2303, 2447], ["FAIL", "h6", 137.1347, 132.1, 2293, 2192]]}, {"task": "fleet-frontier-memheavy", "trial": "hw5EZVq", "reward": "0", "calls": 74, "minutes": 120, "traces": [["FAIL", "h1", 171.9333, 171.93, 2380, 2517], ["PASS", "h2", 127.0233, 129.46, 2236, 2384], ["PASS", "h3", 149.0533, 156.55, 2272, 2422], ["FAIL", "h4", 130.9867, 126.0, 2262, 2417], ["PASS", "h5", 167.76, 174.79, 2284, 2447], ["PASS", "h6", 131.3, 132.1, 2065, 2192]]}, {"task": "fleet-frontier-memheavy", "trial": "vMrNVM2", "reward": "0", "calls": 63, "minutes": 61, "traces": [["FAIL", "h1", 178.3377, 171.93, 2398, 2517], ["FAIL", "h2", 142.1693, 129.46, 2233, 2384], ["PASS", "h3", 150.262, 156.55, 2279, 2422], ["FAIL", "h4", 140.4447, 126.0, 2267, 2417], ["FAIL", "h5", 175.3443, 174.79, 2284, 2447], ["FAIL", "h6", 138.1713, 132.1, 2177, 2192]]}];
+const TASKLABEL = {"fleet-autoscaler-frontier":"frontier","fleet-frontier-memheavy":"memheavy","fleet-frontier-bursty":"bursty"};
+const ORDER = ["fleet-autoscaler-frontier","fleet-frontier-memheavy","fleet-frontier-bursty"];
+TRIALS.sort((a,b)=>ORDER.indexOf(a.task)-ORDER.indexOf(b.task));
+
+function drawDots(){
+  const svg = document.getElementById("dots");
+  const W = 900, rowH = 30, top = 26, left = 150, right = 30;
+  const H = top + TRIALS.length*rowH + 34;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.style.maxWidth = "100%"; svg.style.minWidth = "620px";
+  const lo = -20, hi = 40;
+  const x = v => left + (v-lo)/(hi-lo)*(W-left-right);
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (n, a) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+  for (let v = lo; v <= hi; v += 10) {
+    el("line", {x1:x(v), x2:x(v), y1:top-8, y2:H-28, stroke:"var(--line)", "stroke-width":1});
+    const t = el("text", {x:x(v), y:H-12, "text-anchor":"middle"}); t.textContent = (v>0?"+":"")+v+"%";
+  }
+  el("line", {x1:x(0), x2:x(0), y1:top-12, y2:H-28, stroke:"var(--budget)", "stroke-width":2.5});
+  const bl = el("text", {x:x(0)+6, y:top-14}); bl.textContent = "budget"; bl.setAttribute("style","fill:var(--budget)");
+  TRIALS.forEach((tr, i) => {
+    const y = top + i*rowH + rowH/2;
+    const lab = el("text", {x:left-12, y:y+4, "text-anchor":"end"});
+    lab.textContent = `${TASKLABEL[tr.task]} · ${tr.trial}`;
+    tr.traces.forEach(([s, h, c, b, p, slo]) => {
+      const pct = Math.max(lo, Math.min(hi, (c/b-1)*100));
+      const color = s === "PASS" ? "var(--pass)" : "var(--fail)";
+      el("circle", {cx:x(pct), cy:y, r:5.5, fill:color, "fill-opacity":0.85});
+      if (p > slo) el("circle", {cx:x(pct), cy:y, r:9, fill:"none", stroke:"var(--fail)", "stroke-width":1.6});
+    });
+    const pass = tr.reward === "1";
+    const t = el("text", {x:W-right+4, y:y+4}); t.textContent = pass ? "✓" : ""; t.setAttribute("style","fill:var(--pass)");
+  });
+}
+
+function showTrial(idx){
+  const tr = TRIALS[idx];
+  document.querySelectorAll("#tabs button").forEach((b,i)=>b.setAttribute("aria-pressed", i===idx ? "true":"false"));
+  const passed = tr.traces.filter(t=>t[0]==="PASS").length;
+  document.getElementById("tmeta").innerHTML =
+    `<span class="chip ${tr.reward==="1"?"ok":"no"}">reward ${tr.reward}</span>`+
+    `<span class="chip">${passed} of 6 workloads passed</span>`+
+    `<span class="chip">${tr.calls} tool calls</span>`+
+    `<span class="chip">${tr.minutes} min of agent time</span>`;
+  const max = 145;
+  document.getElementById("trows").innerHTML = tr.traces.map(([s,h,c,b,p,slo]) => {
+    const share = c/b*100, w = Math.min(share, max)/max*100;
+    const col = s==="PASS" ? "var(--pass)" : "var(--fail)";
+    const pcol = p>slo ? "var(--fail)" : "var(--muted)";
+    return `<div class="trow"><span>${h} <span style="color:${col}">${s}</span></span>
+      <div class="bar" title="cost ${c.toFixed(2)} of budget ${b.toFixed(2)}"><i style="width:${w}%;background:${col};opacity:.75"></i><span class="line" style="left:${100/max*100}%"></span></div>
+      <span style="color:${pcol}">p95 ${p}/${slo}</span></div>`;
+  }).join("");
+}
+
+function initTradeoffSim(){
+  const slR = document.getElementById("sl-rsv");
+  const slS = document.getElementById("sl-spot");
+  const slT = document.getElementById("sl-spd");
+  if (!slR) return;
+  const presets = {
+    frontier: [54, 48, 54],
+    squeeze:  [54, 42, 20],
+    underrsv: [20, 42, 56],
+    overspot: [40, 92, 52],
+    nospot:   [72,  0, 58],
+  };
+  const svg = document.getElementById("sim-svg");
+  const ns = "http://www.w3.org/2000/svg";
+  const W = 460, H = 285, L = 52, R = 20, T = 22, B = 42;
+  const xMin = 75, xMax = 142, yMin = 80, yMax = 136;
+  const sx = v => L + (Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin) * (W - L - R);
+  const sy = v => H - B - (Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin) * (H - T - B);
+  const el = (p, n, a) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+
+  // Static frame
+  const x100 = sx(100), y100 = sy(100);
+  // Green pass zone (Cost <= 100, p95 <= 100)
+  el(svg, "rect", {x: L, y: y100, width: x100 - L, height: (H - B) - y100, fill: "#287557", "fill-opacity": 0.13});
+  const pz = el(svg, "text", {x: L + 8, y: H - B - 10, style: "fill:var(--pass);font-size:10px;font-weight:500"});
+  pz.textContent = "PASS ZONE (cost ≤ budget & p95 ≤ SLO)";
+
+  // Grid lines
+  [80, 90, 100, 110, 120, 130, 140].forEach(v => {
+    el(svg, "line", {x1: sx(v), x2: sx(v), y1: T, y2: H - B, stroke: "var(--line)", "stroke-width": 1});
+    const t = el(svg, "text", {x: sx(v), y: H - B + 16, "text-anchor": "middle", style: "font-size:9.5px"});
+    t.textContent = v + "%";
+  });
+  [85, 100, 115, 130].forEach(v => {
+    el(svg, "line", {x1: L, x2: W - R, y1: sy(v), y2: sy(v), stroke: "var(--line)", "stroke-width": 1});
+    const t = el(svg, "text", {x: L - 7, y: sy(v) + 3, "text-anchor": "end", style: "font-size:9.5px"});
+    t.textContent = v + "%";
+  });
+  // Budget & SLO lines
+  el(svg, "line", {x1: x100, x2: x100, y1: T, y2: H - B, stroke: "var(--budget)", "stroke-width": 2, "stroke-dasharray": "5 3"});
+  el(svg, "line", {x1: L, x2: W - R, y1: y100, y2: y100, stroke: "var(--fail)", "stroke-width": 2, "stroke-dasharray": "5 3"});
+  const bl = el(svg, "text", {x: x100 + 5, y: T + 11, style: "fill:var(--budget);font-size:9.5px;font-weight:500"}); bl.textContent = "Budget (100%)";
+  const sl = el(svg, "text", {x: W - R - 4, y: y100 - 6, "text-anchor": "end", style: "fill:var(--fail);font-size:9.5px;font-weight:500"}); sl.textContent = "p95 SLO (100%)";
+  const xl = el(svg, "text", {x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", style: "font-size:10px;fill:var(--ink)"}); xl.textContent = "Total cost (% of budget) →";
+  const yl = el(svg, "text", {x: 14, y: (T + H - B) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(T + H - B) / 2})`, style: "font-size:10px;fill:var(--ink)"}); yl.textContent = "p95 latency (% of SLO) →";
+
+  const dyn = el(svg, "g", {});
+  const specs = [
+    {id: "heavy", label: "Heavy surge", rOpt: 62, sOpt: 46, sr: 0.35, hr: 1.25, st: 0.00, dy: -11},
+    {id: "storm", label: "Storm day",   rOpt: 44, sOpt: 52, sr: 1.35, hr: 0.45, st: 0.10, dy:  16},
+    {id: "all4",  label: "All-4 mix",   rOpt: 54, sOpt: 48, sr: 0.85, hr: 0.95, st: 0.05, dy: -11},
+  ];
+  const nodes = specs.map(sp => {
+    const g = el(dyn, "g", {});
+    const c = el(g, "circle", {r: sp.id === "all4" ? 8 : 6.5, stroke: "#fbfaf5", "stroke-width": 2});
+    const t = el(g, "text", {"text-anchor": "middle", style: "font-size:9.5px;font-weight:500;fill:var(--ink)"});
+    return {sp, g, c, t};
+  });
+
+  function calc(sp, r, s, t) {
+    const rUnder = Math.max(0, sp.rOpt - r);
+    const rOver  = Math.max(0, r - sp.rOpt);
+    const rPen   = sp.hr * Math.pow(rUnder, 1.25) * 0.22 + sp.sr * Math.pow(rOver, 1.3) * 0.20;
+    const sSave  = Math.min(s, sp.sOpt) * 0.22;
+    const sRec   = Math.pow(Math.max(0, s - sp.sOpt), 1.55) * 0.085;
+    const tCost  = (t - 50) * (0.28 + sp.st) + Math.max(0, t - 65) * 0.18;
+    const cost   = 92.0 + rPen - (sSave - sp.sOpt * 0.22) + sRec + tCost;
+    const tLat   = (54 - t) * 0.62 + Math.pow(Math.max(0, 40 - t), 1.25) * 0.30;
+    const rLat   = rUnder * 0.16;
+    const sLat   = Math.pow(Math.max(0, s - sp.sOpt), 1.45) * 0.075;
+    const p95    = 92.5 + tLat + rLat + sLat;
+    return {cost, p95, sRec};
+  }
+
+  function render() {
+    const r = +slR.value, s = +slS.value, t = +slT.value;
+    document.getElementById("val-rsv").textContent = r + "%";
+    document.getElementById("val-spot").textContent = s + "%";
+    document.getElementById("val-spd").textContent = t + "%";
+
+    let passed = 0;
+    const out = {};
+    nodes.forEach(({sp, c, t: txt}) => {
+      const m = calc(sp, r, s, t);
+      out[sp.id] = m;
+      const ok = m.cost <= 100 && m.p95 <= 100;
+      if (ok) passed++;
+      const cx = sx(m.cost), cy = sy(m.p95);
+      c.setAttribute("cx", cx); c.setAttribute("cy", cy);
+      c.setAttribute("fill", ok ? "var(--pass)" : "var(--fail)");
+      txt.setAttribute("x", Math.max(L + 30, Math.min(W - R - 30, cx)));
+      txt.setAttribute("y", Math.max(T + 12, Math.min(H - B - 6, cy + sp.dy)));
+      txt.textContent = `${sp.label} (${Math.round(m.cost)}%, ${Math.round(m.p95)}%)`;
+    });
+
+    const badge = document.getElementById("sim-badge");
+    badge.textContent = `${passed} / 3 regimes inside target`;
+    badge.className = "chip " + (passed === 3 ? "ok" : passed === 0 ? "no" : "mid");
+
+    // Cost composition bar for All-4 mix
+    const rShare = Math.max(4, r * 0.62);
+    const spotCompute = Math.min(s, 52) * 0.35;
+    const waste = Math.pow(Math.max(0, s - 48), 1.45) * 0.11;
+    const odShare = Math.max(6, (100 - r * 0.72) * 0.55 + Math.max(0, t - 45) * 0.32 - spotCompute * 0.4);
+    const tot = rShare + odShare + spotCompute + waste;
+    document.getElementById("seg-rsv").style.width   = (rShare / tot * 100).toFixed(1) + "%";
+    document.getElementById("seg-od").style.width    = (odShare / tot * 100).toFixed(1) + "%";
+    document.getElementById("seg-spot").style.width  = (spotCompute / tot * 100).toFixed(1) + "%";
+    document.getElementById("seg-waste").style.width = (waste / tot * 100).toFixed(1) + "%";
+    document.getElementById("sim-cost-readout").textContent =
+      `All-4: Cost ${out.all4.cost.toFixed(0)}% · p95 ${out.all4.p95.toFixed(0)}%`;
+
+    // Plain-English live diagnosis
+    const diag = document.getElementById("sim-diag");
+    let title, body, cls = "fail";
+    if (passed === 3) {
+      cls = "pass"; title = "Sweet spot reached";
+      body = "All three workload shapes fit inside the green pass zone at once. Notice how narrow this balance is if you nudge any lever.";
+    } else if (out.all4.p95 > 100 && out.all4.cost <= 100) {
+      title = "FM2 · Cost-vs-latency seesaw";
+      body = "Cost dropped safely under budget, but frugal threading and delayed booting pushed p95 latency above the red SLO line across workloads (like frontier 3zTneJy).";
+    } else if (s > 68) {
+      title = "FM3 · Spot reclaim boomerang";
+      body = "Putting long jobs on spot looked cheap at first, but random mid-job reclaims wiped progress, hooking BOTH cost and p95 latency out of bounds (like probe RpLUqAD).";
+    } else if (r < 36) {
+      title = "FM3 · Under-reserved at t = 0";
+      body = "Storm days stay lean, but heavy surges force expensive on-demand VMs and boot delays, pushing Heavy and All-4 past the amber budget line (like bursty BgNipqC).";
+    } else if (r > 66 && s < 20) {
+      title = "FM3 · Over-reserved with zero spot savings";
+      body = "Latency is comfortably fast, but paying for idle reserved boxes on storm days while leaving spot unused pushes total cost over budget (like memheavy hw5EZVq).";
+    } else if (r > 66) {
+      title = "FM3 · Over-reserved for storm & diurnal valleys";
+      body = "Heavy surge days love the extra reserved capacity, but sunk idle boxes blow the budget whenever background load drops during burst_storms.";
+    } else if (s < 20) {
+      title = "Missing the spot lever";
+      body = "Without spot discounts on short/re-runnable work, on-demand bills push total cost past the tight 1.02× budget line.";
+    } else if (t > 72) {
+      title = "Over-provisioning / thread overhead";
+      body = "Aggressive threads and eager booting crush latency, but diminishing thread returns and wasted 10-minute billing blocks blow the budget.";
+    } else {
+      title = "Partial generalisation (missed combined regimes)";
+      body = `${passed} of 3 regimes pass, but the remaining workload sits just outside the tight frontier, the exact last-mile gap where 8 of 9 trials stalled.`;
+    }
+    diag.className = "sim-diag " + cls;
+    diag.innerHTML = `<b>${title}</b>${body}`;
+  }
+
+  function clearPresets(){
+    document.querySelectorAll("#sim-presets button").forEach(b => b.setAttribute("aria-pressed", "false"));
+  }
+  [slR, slS, slT].forEach(el => el.addEventListener("input", () => { clearPresets(); render(); }));
+  document.querySelectorAll("#sim-presets button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const [r, s, t] = presets[btn.dataset.preset];
+      slR.value = r; slS.value = s; slT.value = t;
+      clearPresets();
+      btn.setAttribute("aria-pressed", "true");
+      render();
+    });
+  });
+  render();
+}
+
+function init(){
+  drawDots();
+  initTradeoffSim();
+}
+init();
+</script>
+
+</body>
+</html>

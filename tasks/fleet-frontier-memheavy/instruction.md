@@ -1,0 +1,12 @@
+Our batch fleet's scheduling and autoscaling policy needs to be replaced, and I need you to write the new one. The policy lives in /app/policy and we evaluate policies on fleetsim, our fleet simulator in /app/fleetsim. /app/docs/fleetsim.md describes what the simulator models: machine types and prices (on-demand, pre-emptible spot capacity, and reserved capacity committed at the start of a run), per-block billing, boot delays, how tasks use threads, CPU and memory, OOM kills, the tenant isolation rule, and the policy interface. /app/docs/workloads.md describes the workload regimes we see in production. The current /app/policy is a first cut and nowhere near good enough.
+
+Each trace states its own targets in its header: a p95 latency SLO, a cost budget, zero OOM kills and zero isolation violations. A policy passes a trace when every task completes, p95 latency is within `slo_p95_seconds`, total cost (reserved capacity included) is within `cost_budget`, there are no OOM kills, no isolation violations and no invalid actions. The targets are tight: they sit close to the best cost and latency we know how to reach on each trace, so a policy that is merely sensible will not pass them. `python -m fleetsim run --policy /app/policy --trace-dir /app/traces --summary` (run from /app) shows how a policy does on the sample traces; each trace is nine simulated hours, so a run takes a while.
+
+What I need:
+
+- /app/policy stays a Python package whose `__init__.py` defines `Policy` with `__init__(self, catalog)`, `decide(self, now, view)` and, if you want reserved capacity, `reservations(self)`, as in /app/docs/fleetsim.md. It may use the Python standard library, numpy and the `fleetsim` package, and it must work against the simulator as shipped: don't modify anything in /app/fleetsim, and don't make the policy depend on any other file under /app.
+- It must pass every target on every trace in /app/traces, and just as well on any other trace drawn from the regimes in /app/docs/workloads.md, alone or combined, with that trace's own targets. The sample traces are one draw of each regime on its own; production traffic mixes them. Don't tune the policy to these five files.
+- The policy may only use what the view gives it each tick (plus anything it remembers from earlier ticks): no reading trace files, no peeking at the simulator's internals.
+- One run on one trace must finish within two minutes on a single core.
+
+There's no internet access; everything you need is in /app.
