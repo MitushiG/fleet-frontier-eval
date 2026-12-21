@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Report</title>
+<title>Report (v1.1 Updated)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap">
 <style>
@@ -375,6 +375,23 @@ p,.essay p,.bridge-head p,.define p,.score-explainer p,.rung .t .learnt,.rung .c
 @media(max-width:1050px){.regime-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:950px){.lever-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.lever-grid,.regime-grid{grid-template-columns:1fr}}
+
+/* v1.1 highlight markers (original prose untouched) */
+.v11-pill{display:inline-block;vertical-align:middle;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:#f7e2a8;color:#3f2a00;border:1px solid #d49b27;padding:3px 8px;border-radius:2px;font-weight:600;margin-left:10px}
+.v11-pill-dark{background:var(--acid);color:var(--forest);border:1px solid rgba(216,243,106,.7)}
+.v11-mark{background:#fff3c4;color:#2b2100;padding:1px 5px;border-radius:2px;border-bottom:2px solid #d49b27;font-weight:600}
+.v11-mark-dark{background:rgba(216,243,106,.18);color:var(--acid);padding:1px 6px;border-radius:2px;border:1px solid rgba(216,243,106,.45);font-family:var(--mono);font-size:10.5px}
+.v11-box{background:#fff9e6;border:1px solid #e2be64;border-left:5px solid #c98614;padding:24px 28px;margin:-44px 0 64px;display:grid;gap:12px}
+.v11-box h3{margin:0;font-size:19px;color:#3b2600}
+.v11-box p,.v11-box li{font-size:14.5px;line-height:1.68;color:#352910}
+.v11-box ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.v11-note{background:#fff9e6;border:1px solid #e2be64;border-left:4px solid #c98614;padding:14px 18px;margin-top:8px;font-size:14px;line-height:1.66;color:#352910}
+.v11-note b{color:#3b2600}
+.v11-cell{background:#fff6d6}
+.ver-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.ver-tabs button{font-family:var(--mono);font-size:11px;padding:7px 12px;border-radius:2px;border:1px solid #d49b27;background:#fff9e6;color:#3b2600;cursor:pointer;font-weight:500}
+.ver-tabs button[aria-pressed="true"]{background:#173c32;border-color:#173c32;color:var(--acid)}
+
 </style>
 </head>
 <body>
@@ -386,22 +403,23 @@ p,.essay p,.bridge-head p,.define p,.score-explainer p,.rung .t .learnt,.rung .c
   <div class="rail-caption">Report map</div>
   <nav>
     <a href="#top"><span>00</span> Overview</a>
+    <a href="#v11-audit"><span>00b</span> v1.1 Audit</a>
     <a href="#capability"><span>01</span> Capability</a>
     <a href="#headroom"><span>02</span> Headroom</a>
     <a href="#evidence-boundary"><span>03</span> Stress Testing</a>
     <a href="#scale"><span>04</span> Scaling</a>
   </nav>
-  <div class="rail-foot">LONG-HORIZON SWE<br>RL EVALUATION<br>HARBOR TASK PACK</div>
+  <div class="rail-foot">FLEET FRONTIER EVAL<br>LONG-HORIZON RL BENCHMARK<br>HARBOR TASK PACK</div>
 </aside>
 <main class="wrap" id="top">
 
 <header>
-  <h1>Report</h1>
+  <h1>Report <span class="v11-pill v11-pill-dark">v1.1 Verified Update</span></h1>
   <div class="kpis" aria-label="Headline results">
-    <div><div class="num">0.11</div><div class="lab">Pass@1 ≤ 0.40</div></div>
-    <div><div class="num">3</div><div class="lab">3 tasks performed. Oracle = 1 and NOP = 0 on each.</div></div>
+    <div><div class="num">0.00</div><div class="lab">Pass@1 ≤ 0.40 <span class="v11-mark-dark">v1.1: 0/9 (v1.0: 0.11)</span></div></div>
+    <div><div class="num">3</div><div class="lab">3 tasks performed. <span class="v11-mark-dark">v1.1 honest no-peek</span> Oracle = 1 and NOP = 0 on each.</div></div>
     <div><div class="num">11/11</div><div class="lab">Harbor check criteria passed on every task.</div></div>
-    <div><div class="num">0</div><div class="lab">0 hard-constraint violations.</div></div>
+    <div><div class="num">0</div><div class="lab">0 hard-constraint violations <span class="v11-mark-dark">v1.1: across all 8/9 trials that replaced starter</span>.</div></div>
   </div>
 </header>
 
@@ -415,6 +433,19 @@ p,.essay p,.bridge-head p,.define p,.score-explainer p,.rung .t .learnt,.rung .c
       <p>A total of 9 trials were conducted across 3 tasks, and only 1 of them was able to meet the full cost and latency targets we had set. The gap found was not caused by an inability to ensure basic execution safety, but rather by the agent's inability to find among the most optimal policies to meet the final objectives.</p>
     </div>
   </div>
+</section>
+
+<section class="v11-box" id="v11-audit" aria-labelledby="v11-title">
+  <div class="sub-kicker" style="margin:0;color:#996000">v1.1 Spec-vs-Simulator Audit Update (all original prose below preserved verbatim)</div>
+  <h3 id="v11-title">Four spec-to-simulator fixes applied and verified across 9 fresh Sonnet 5.5 trials</h3>
+  <p>During a line-by-line spec-to-code audit, every line of <span class="mono">instruction.md</span> and <span class="mono">docs/fleetsim.md</span> was audited against <span class="mono">fleetsim/</span> and <span class="mono">solution/solve.sh</span> across all three tasks. Four concrete mismatches were fixed:</p>
+  <ul>
+    <li><strong>No-peek rule vs. oracle peeking at <span class="mono">fleetsim.model</span>:</strong> Removed <span class="mono">model</span> from <span class="mono">fleetsim/__init__.__all__</span>, removed internal CRC32 <span class="mono">model.peak_memory()</span> calls from all three oracles, rewrote each oracle to use honest worst-case <span class="mono">1.06×</span> (<span class="mono">1 + CATALOG["max_jitter"]</span>) padding plus public <span class="mono">CATALOG["alpha"]</span>, and recalibrated all 33 trace targets (<span class="mono">1.02×</span> cost / <span class="mono">1.05×</span> p95) to the honest oracle.</li>
+    <li><strong><span class="mono">view.metrics["cost_committed"]</span> double-counting reserved VMs:</strong> Added <span class="mono">if not v.reserved</span> in <span class="mono">fleetsim/engine.py</span> so committed cost counts only on-demand and spot VMs, matching <span class="mono">docs/fleetsim.md</span> §6.</li>
+    <li><strong><span class="mono">RunningTask</span> missing documented fields:</strong> Added <span class="mono">base_mem</span>, <span class="mono">mem_per_thread</span>, and <span class="mono">max_threads</span> to <span class="mono">RunningTask</span> in <span class="mono">api.py</span> and <span class="mono">running_dict()</span> in <span class="mono">engine.py</span>.</li>
+    <li><strong>Minor spec drifts &amp; automated contract test:</strong> Exposed <span class="mono">spot_mean_lifetime_seconds</span>, <span class="mono">max_jitter</span>, <span class="mono">oversub_efficiency</span>, and <span class="mono">alpha</span> in <span class="mono">CATALOG</span>; aligned <span class="mono">instruction.md</span> trace timeout (<span class="mono">270s</span>) with <span class="mono">test_outputs.py</span>; fixed <span class="mono">host.py</span> so non-dict <span class="mono">reservations()</span> returns log <span class="mono">invalid_actions</span> instead of crashing; and added <span class="mono">verify_all.py</span> to enforce these invariants automatically.</li>
+  </ul>
+  <p style="margin:0"><strong>Re-evaluation impact (v1.1):</strong> In Harbor Docker, all three honest no-peek oracles score <strong>1.00</strong> and all three NOPs score <strong>0.00</strong>. Across 9 fresh <span class="mono">claude-sonnet-5-5</span> trials (3 per task), pass@1 moved from <strong>1/9 (0.11)</strong> in v1.0 to <span class="v11-mark">0/9 (0.00; 14/54 held-out workloads passed)</span> in v1.1, confirming headroom holds after removing every spec mismatch.</p>
 </section>
 
 <!-- ================= ACT I ================= -->
@@ -623,7 +654,7 @@ p,.essay p,.bridge-head p,.define p,.score-explainer p,.rung .t .learnt,.rung .c
       <div class="rung"><div class="n">E1</div><div class="t"><b>Training/serving skew with an explicit spec</b><span>The objective was to ensure that the training and serving repos did not drift from one another. Nine bugs were planted across the training and serving repos, and a written feature specification was provided.</span><div class="learnt"><b>Learnt:</b> An explicit specification acts as a step-by-step validator. Sonnet was able to fix all 9 bugs immediately.</div></div><span class="chip ok">solved · 10 calls</span></div>
       <div class="rung"><div class="n">E2</div><div class="t"><b>Feature recovery from a statistical profile only</b><span>The agent had to reconstruct around 20 features of a frozen credit model using only raw data, where no specifications were provided, but precise summary statistics of each of those features were given.</span><div class="learnt"><b>Learnt:</b> Summary statistics still served as an exact, step-by-step validator. Sonnet was able to build a profile checker and sweep across all possibilities until every column matched.</div></div><span class="chip ok">solved · 16 calls</span></div>
       <div class="rung"><div class="n">E3</div><div class="t"><b>Six models on one shared library</b><span>Six frozen models existed on one shared codebase, and they had conflicting rules. Fixing the six frozen models meant adhering to these conflicting rules across a large repository.</span><div class="learnt"><b>Learnt:</b> Despite having no explicit specifications, a validator was built very easily by the model so that it could check itself at every step. Even though it was a big problem across a large repository, Sonnet was still able to solve it without much issue and implement every documented rule cleanly.</div></div><span class="chip ok">solved · 40 calls</span></div>
-      <div class="rung final" style="align-items:center"><div class="n">E4</div><div class="t"><b>Fleet Frontier ×3: slow 1s simulations, spot &amp; t = 0 reservations, 1.02× tuned oracle</b></div><span class="chip no" style="background:#f8e2df;font-weight:600">1 of 9 passed</span></div>
+      <div class="rung final" style="align-items:center"><div class="n">E4</div><div class="t"><b>Fleet Frontier ×3: slow 1s simulations, spot &amp; t = 0 reservations, 1.02× tuned oracle</b></div><span class="chip no" style="background:#f8e2df;font-weight:600">v1.0: 1/9 · <span class="v11-mark">v1.1: 0/9 passed</span></span></div>
     </div>
   </div>
 </section>
@@ -633,11 +664,11 @@ p,.essay p,.bridge-head p,.define p,.score-explainer p,.rung .t .learnt,.rung .c
   <div class="acthead"><div class="actnum">II</div><div><h2>The headroom</h2><div class="q">Defend the headroom. What failure modes did you identify, and what in the trajectories leads you there?</div></div></div>
 
   <div class="tablewrap"><table>
-    <thead><tr><th>Retained task</th><th>Oracle</th><th>Nop</th><th>Hidden workloads passed (of 18)</th><th>Sonnet trials passed</th></tr></thead>
+    <thead><tr><th>Retained task</th><th>Oracle</th><th>Nop</th><th>v1.0 Workloads (of 18)</th><th>v1.0 Trials</th><th class="v11-cell">v1.1 Workloads (of 18)</th><th class="v11-cell">v1.1 Trials</th></tr></thead>
     <tbody>
-      <tr><td><span class="mono">fleet-autoscaler-frontier</span></td><td class="n">1</td><td class="n">0</td><td class="n">3 / 18 (0, 0, 3)</td><td><span class="chip no">0 / 3</span></td></tr>
-      <tr><td><span class="mono">fleet-frontier-memheavy</span></td><td class="n">1</td><td class="n">0</td><td class="n">6 / 18 (1, 4, 1)</td><td><span class="chip no">0 / 3</span></td></tr>
-      <tr><td><span class="mono">fleet-frontier-bursty</span></td><td class="n">1</td><td class="n">0</td><td class="n">10 / 18 (6, 1, 3)</td><td><span class="chip mid">1 / 3</span></td></tr>
+      <tr><td><span class="mono">fleet-autoscaler-frontier</span></td><td class="n">1</td><td class="n">0</td><td class="n">3 / 18 (0, 0, 3)</td><td><span class="chip no">0 / 3</span></td><td class="n v11-cell"><strong>6 / 18</strong> (0, 4, 2)</td><td class="v11-cell"><span class="chip no">0 / 3</span></td></tr>
+      <tr><td><span class="mono">fleet-frontier-memheavy</span></td><td class="n">1</td><td class="n">0</td><td class="n">6 / 18 (1, 4, 1)</td><td><span class="chip no">0 / 3</span></td><td class="n v11-cell"><strong>6 / 18</strong> (5, 0, 1)</td><td class="v11-cell"><span class="chip no">0 / 3</span></td></tr>
+      <tr><td><span class="mono">fleet-frontier-bursty</span></td><td class="n">1</td><td class="n">0</td><td class="n">10 / 18 (6, 1, 3)</td><td><span class="chip mid">1 / 3</span></td><td class="n v11-cell"><strong>2 / 18</strong> (0, 0, 2)</td><td class="v11-cell"><span class="chip no">0 / 3</span></td></tr>
     </tbody>
   </table></div>
   <p class="small">Cross-task check: running any task's tuned oracle parameters on the other two tasks fails 6/6 hidden workloads, showing that each task has its own distinct cloud economy.</p>
@@ -648,7 +679,11 @@ p,.essay p,.bridge-head p,.define p,.score-explainer p,.rung .t .learnt,.rung .c
   </div>
 
   <div class="panel">
-    <h3>All 54 held-out results against the budget line</h3>
+    <h3>All 54 held-out results against the budget line <span class="v11-pill">v1.1 Data Added</span></h3>
+    <div class="ver-tabs" id="ver-tabs" role="group" aria-label="Select benchmark version">
+      <button type="button" data-ver="v11" aria-pressed="true">v1.1 post-fix (0/9 passed · 14/54 workloads)</button>
+      <button type="button" data-ver="v10" aria-pressed="false">v1.0 original (1/9 passed · 19/54 workloads)</button>
+    </div>
     <p class="small">Each row on the y-axis represents one of the 9 trials conducted (labelled by task and trial ID), and each dot on that row is one of its 6 held-out workloads. The x-axis shows cost relative to that workload's budget, where the amber line is 0% (right of the line means over budget). A red ring around a dot means p95 latency also broke its SLO.</p>
     <div class="chartbox"><svg id="dots" role="img" aria-label="Dot plot of cost relative to budget for 54 trial-workload results"></svg></div>
     <div class="legend"><span><span class="dot" style="background:var(--pass)"></span>workload passed</span><span><span class="dot" style="background:var(--fail)"></span>workload failed</span><span><span class="dot" style="border:2px solid var(--fail);background:transparent"></span>p95 over SLO</span><span><span class="dot" style="background:var(--budget)"></span>budget line</span></div>
@@ -717,6 +752,9 @@ p,.essay p,.bridge-head p,.define p,.score-explainer p,.rung .t .learnt,.rung .c
     <div class="sub-kicker" style="margin:0;color:var(--forest)">Timeout audit</div>
     <h3>Stress Testing</h3>
     <p>An honest inspection of the early-to-late timestamps in the 7 timed-out trials shows that 2 of those trials (<span class="mono">Drn8hrc</span> and <span class="mono">hw5EZVq</span>) were consistently improving as time passed and finished right near the frontier objectives we had set for them. By contrast, the other 6 failed trials showed no clear path to the frontier. Even if we assume both of the closest near-miss trials would have reached the frontier objective had we given them more time or dedicated cores, it would still be only <strong>3 out of 9 trials (33.3%)</strong> passing, which still demonstrates headroom under the <strong>≤ 40%</strong> definition given. Moreover, converging efficiently inside a bounded experiment budget is itself part of the experimental-design capability being measured.</p>
+    <div class="v11-note">
+      <b>v1.1 Re-run Timeout Audit (0/9 passed, 14/54 workloads):</b> In the 9 fresh v1.1 trials, 1 trial finished cleanly within 75 minutes (<span class="mono">memheavy · vBBGqaL</span>, 5/6 workloads passed, missing only <span class="mono">h4</span> by +4.6% cost), and 2 timed-out trials finished close to the frontier (<span class="mono">frontier · QpCEpiv</span>, 4/6 passed, missing <span class="mono">h5/h6</span> by +6.7%/+3.4%; <span class="mono">bursty · YE8NjLa</span>, 2/6 passed, missing <span class="mono">h1</span> by +0.1% and <span class="mono">h3–h5</span> by +3.7%–5.0%). One trial (<span class="mono">frontier · eKtR6b9</span>) timed out at 2 hours before overwriting the starter policy, while all 8 trials that replaced the starter policy recorded 0 OOM kills, 0 isolation violations, and 0 invalid actions across 48/48 hidden workloads. Even granting all 3 closest v1.1 trials a pass yields <strong>3 out of 9 (33.3%)</strong>, still below the <strong>≤ 40%</strong> headroom threshold.
+    </div>
   </div>
 
 </section>
@@ -788,15 +826,20 @@ p,.essay p,.bridge-head p,.define p,.score-explainer p,.rung .t .learnt,.rung .c
 </main>
 
 <script>
-const TRIALS = [{"task": "fleet-autoscaler-frontier", "trial": "3zTneJy", "reward": "0", "calls": 90, "minutes": 120, "traces": [["FAIL", "h1", 102.186, 113.93, 1070, 726], ["FAIL", "h2", 40.1493, 44.38, 587, 529], ["FAIL", "h3", 64.4347, 64.38, 670, 581], ["FAIL", "h4", 52.1947, 57.18, 619, 525], ["FAIL", "h5", 51.8893, 53.48, 721, 460], ["FAIL", "h6", 68.8593, 70.85, 546, 520]]}, {"task": "fleet-autoscaler-frontier", "trial": "8BqRZb4", "reward": "0", "calls": 69, "minutes": 120, "traces": [["FAIL", "h1", 107.346, 113.93, 798, 726], ["FAIL", "h2", 42.096, 44.38, 569, 529], ["FAIL", "h3", 62.138, 64.38, 587, 581], ["FAIL", "h4", 55.9227, 57.18, 538, 525], ["FAIL", "h5", 62.576, 53.48, 455, 460], ["FAIL", "h6", 76.306, 70.85, 500, 520]]}, {"task": "fleet-autoscaler-frontier", "trial": "Drn8hrc", "reward": "0", "calls": 87, "minutes": 120, "traces": [["PASS", "h1", 104.796, 113.93, 690, 726], ["PASS", "h2", 42.526, 44.38, 508, 529], ["PASS", "h3", 63.7847, 64.38, 535, 581], ["FAIL", "h4", 57.9247, 57.18, 485, 525], ["FAIL", "h5", 55.8427, 53.48, 424, 460], ["FAIL", "h6", 71.5693, 70.85, 478, 520]]}, {"task": "fleet-frontier-bursty", "trial": "DcNpLrN", "reward": "1", "calls": 76, "minutes": 98, "traces": [["PASS", "h1", 34.6087, 37.81, 452, 515], ["PASS", "h2", 26.0287, 26.73, 443, 499], ["PASS", "h3", 34.3643, 36.01, 459, 508], ["PASS", "h4", 32.24, 34.37, 400, 402], ["PASS", "h5", 32.0953, 32.44, 458, 509], ["PASS", "h6", 36.082, 38.98, 468, 533]]}, {"task": "fleet-frontier-bursty", "trial": "BgNipqC", "reward": "0", "calls": 102, "minutes": 120, "traces": [["FAIL", "h1", 44.4267, 37.81, 426, 515], ["PASS", "h2", 22.5883, 26.73, 430, 499], ["FAIL", "h3", 43.1, 36.01, 426, 508], ["FAIL", "h4", 47.3817, 34.37, 375, 402], ["FAIL", "h5", 41.1533, 32.44, 423, 509], ["FAIL", "h6", 47.0717, 38.98, 436, 533]]}, {"task": "fleet-frontier-bursty", "trial": "xobde7D", "reward": "0", "calls": 115, "minutes": 120, "traces": [["PASS", "h1", 36.8467, 37.81, 437, 515], ["PASS", "h2", 23.5317, 26.73, 431, 499], ["PASS", "h3", 35.6417, 36.01, 428, 508], ["FAIL", "h4", 37.33, 34.37, 374, 402], ["FAIL", "h5", 34.52, 32.44, 431, 509], ["FAIL", "h6", 41.1467, 38.98, 439, 533]]}, {"task": "fleet-frontier-memheavy", "trial": "yPhKrVS", "reward": "0", "calls": 49, "minutes": 120, "traces": [["FAIL", "h1", 181.976, 171.93, 2470, 2517], ["FAIL", "h2", 151.1893, 129.46, 2249, 2384], ["PASS", "h3", 152.8253, 156.55, 2288, 2422], ["FAIL", "h4", 135.4053, 126.0, 2306, 2417], ["FAIL", "h5", 196.476, 174.79, 2303, 2447], ["FAIL", "h6", 137.1347, 132.1, 2293, 2192]]}, {"task": "fleet-frontier-memheavy", "trial": "hw5EZVq", "reward": "0", "calls": 74, "minutes": 120, "traces": [["FAIL", "h1", 171.9333, 171.93, 2380, 2517], ["PASS", "h2", 127.0233, 129.46, 2236, 2384], ["PASS", "h3", 149.0533, 156.55, 2272, 2422], ["FAIL", "h4", 130.9867, 126.0, 2262, 2417], ["PASS", "h5", 167.76, 174.79, 2284, 2447], ["PASS", "h6", 131.3, 132.1, 2065, 2192]]}, {"task": "fleet-frontier-memheavy", "trial": "vMrNVM2", "reward": "0", "calls": 63, "minutes": 61, "traces": [["FAIL", "h1", 178.3377, 171.93, 2398, 2517], ["FAIL", "h2", 142.1693, 129.46, 2233, 2384], ["PASS", "h3", 150.262, 156.55, 2279, 2422], ["FAIL", "h4", 140.4447, 126.0, 2267, 2417], ["FAIL", "h5", 175.3443, 174.79, 2284, 2447], ["FAIL", "h6", 138.1713, 132.1, 2177, 2192]]}];
+const TRIALS_V11 = [{"task": "fleet-autoscaler-frontier", "trial": "GAiw2PW", "reward": "0", "cost_usd": 2.53, "exc": "AgentTimeoutError", "traces": [["PASS", "h1", 106.5283, 114.57, 708, 727], ["PASS", "h2", 43.915, 45.32, 524, 528], ["FAIL", "h3", 68.31, 65.55, 548, 581], ["FAIL", "h4", 62.88, 58.95, 515, 525], ["FAIL", "h5", 58.2567, 55.18, 450, 461], ["FAIL", "h6", 77.785, 71.73, 496, 520]]}, {"task": "fleet-autoscaler-frontier", "trial": "QpCEpiv", "reward": "0", "cost_usd": 4.92, "exc": "AgentTimeoutError", "traces": [["PASS", "h1", 92.486, 114.57, 695, 727], ["PASS", "h2", 44.3573, 45.32, 499, 528], ["PASS", "h3", 59.2347, 65.55, 537, 581], ["PASS", "h4", 58.4813, 58.95, 483, 525], ["FAIL", "h5", 58.8627, 55.18, 424, 461], ["FAIL", "h6", 74.166, 71.73, 487, 520]]}, {"task": "fleet-autoscaler-frontier", "trial": "eKtR6b9", "reward": "0", "cost_usd": 3.07, "exc": "AgentTimeoutError", "traces": [["FAIL", "h1", 146.04, 114.57, null, 727], ["FAIL", "h2", 78.3, 45.32, null, 528], ["FAIL", "h3", 90.54, 65.55, null, 581], ["FAIL", "h4", 86.82, 58.95, null, 525], ["FAIL", "h5", 80.52, 55.18, null, 461], ["FAIL", "h6", 94.68, 71.73, null, 520]]}, {"task": "fleet-frontier-memheavy", "trial": "b4LVsTK", "reward": "0", "cost_usd": 0.55, "exc": "AgentTimeoutError", "traces": [["FAIL", "h1", 218.125, 172.44, 2453, 2528], ["FAIL", "h2", 179.805, 135.16, 2249, 2379], ["FAIL", "h3", 180.3167, 151.75, 2320, 2422], ["FAIL", "h4", 162.365, 126.71, 2355, 2442], ["FAIL", "h5", 227.715, 177.01, 2340, 2441], ["FAIL", "h6", 170.6217, 136.89, 2259, 2204]]}, {"task": "fleet-frontier-memheavy", "trial": "gHboHPX", "reward": "0", "cost_usd": 2.16, "exc": "AgentTimeoutError", "traces": [["FAIL", "h1", 177.0893, 172.44, 2392, 2528], ["FAIL", "h2", 143.7143, 135.16, 2241, 2379], ["PASS", "h3", 150.272, 151.75, 2279, 2422], ["FAIL", "h4", 137.0103, 126.71, 2262, 2442], ["FAIL", "h5", 187.4427, 177.01, 2285, 2441], ["FAIL", "h6", 140.0097, 136.89, 2091, 2204]]}, {"task": "fleet-frontier-memheavy", "trial": "vBBGqaL", "reward": "0", "cost_usd": 1.01, "exc": "None", "traces": [["PASS", "h1", 170.6247, 172.44, 2420, 2528], ["PASS", "h2", 133.8397, 135.16, 2254, 2379], ["PASS", "h3", 146.2793, 151.75, 2306, 2422], ["FAIL", "h4", 132.489, 126.71, 2262, 2442], ["PASS", "h5", 175.4297, 177.01, 2357, 2441], ["PASS", "h6", 129.144, 136.89, 2108, 2204]]}, {"task": "fleet-frontier-bursty", "trial": "KPfjqJH", "reward": "0", "cost_usd": 4.49, "exc": "AgentTimeoutError", "traces": [["FAIL", "h1", 60.2453, 38.06, 385, 516], ["FAIL", "h2", 31.1083, 26.75, 399, 498], ["FAIL", "h3", 60.8553, 35.57, 385, 507], ["FAIL", "h4", 56.7533, 34.05, 370, 401], ["FAIL", "h5", 56.8653, 33.04, 400, 504], ["FAIL", "h6", 60.1403, 39.11, 405, 530]]}, {"task": "fleet-frontier-bursty", "trial": "YE8NjLa", "reward": "0", "cost_usd": 4.95, "exc": "AgentTimeoutError", "traces": [["FAIL", "h1", 38.088, 38.06, 440, 516], ["PASS", "h2", 24.8483, 26.75, 433, 498], ["FAIL", "h3", 37.333, 35.57, 449, 507], ["FAIL", "h4", 35.7417, 34.05, 374, 401], ["FAIL", "h5", 34.25, 33.04, 452, 504], ["PASS", "h6", 38.8533, 39.11, 476, 530]]}, {"task": "fleet-frontier-bursty", "trial": "iPvcbs4", "reward": "0", "cost_usd": 3.18, "exc": "AgentTimeoutError", "traces": [["FAIL", "h1", 50.9047, 38.06, 450, 516], ["FAIL", "h2", 28.275, 26.75, 456, 498], ["FAIL", "h3", 49.2447, 35.57, 458, 507], ["FAIL", "h4", 50.8283, 34.05, 369, 401], ["FAIL", "h5", 44.7647, 33.04, 443, 504], ["FAIL", "h6", 53.298, 39.11, 462, 530]]}];
+const TRIALS_V10 = [{"task": "fleet-autoscaler-frontier", "trial": "3zTneJy", "reward": "0", "calls": 90, "minutes": 120, "traces": [["FAIL", "h1", 102.186, 113.93, 1070, 726], ["FAIL", "h2", 40.1493, 44.38, 587, 529], ["FAIL", "h3", 64.4347, 64.38, 670, 581], ["FAIL", "h4", 52.1947, 57.18, 619, 525], ["FAIL", "h5", 51.8893, 53.48, 721, 460], ["FAIL", "h6", 68.8593, 70.85, 546, 520]]}, {"task": "fleet-autoscaler-frontier", "trial": "8BqRZb4", "reward": "0", "calls": 69, "minutes": 120, "traces": [["FAIL", "h1", 107.346, 113.93, 798, 726], ["FAIL", "h2", 42.096, 44.38, 569, 529], ["FAIL", "h3", 62.138, 64.38, 587, 581], ["FAIL", "h4", 55.9227, 57.18, 538, 525], ["FAIL", "h5", 62.576, 53.48, 455, 460], ["FAIL", "h6", 76.306, 70.85, 500, 520]]}, {"task": "fleet-autoscaler-frontier", "trial": "Drn8hrc", "reward": "0", "calls": 87, "minutes": 120, "traces": [["PASS", "h1", 104.796, 113.93, 690, 726], ["PASS", "h2", 42.526, 44.38, 508, 529], ["PASS", "h3", 63.7847, 64.38, 535, 581], ["FAIL", "h4", 57.9247, 57.18, 485, 525], ["FAIL", "h5", 55.8427, 53.48, 424, 460], ["FAIL", "h6", 71.5693, 70.85, 478, 520]]}, {"task": "fleet-frontier-bursty", "trial": "DcNpLrN", "reward": "1", "calls": 76, "minutes": 98, "traces": [["PASS", "h1", 34.6087, 37.81, 452, 515], ["PASS", "h2", 26.0287, 26.73, 443, 499], ["PASS", "h3", 34.3643, 36.01, 459, 508], ["PASS", "h4", 32.24, 34.37, 400, 402], ["PASS", "h5", 32.0953, 32.44, 458, 509], ["PASS", "h6", 36.082, 38.98, 468, 533]]}, {"task": "fleet-frontier-bursty", "trial": "BgNipqC", "reward": "0", "calls": 102, "minutes": 120, "traces": [["FAIL", "h1", 44.4267, 37.81, 426, 515], ["PASS", "h2", 22.5883, 26.73, 430, 499], ["FAIL", "h3", 43.1, 36.01, 426, 508], ["FAIL", "h4", 47.3817, 34.37, 375, 402], ["FAIL", "h5", 41.1533, 32.44, 423, 509], ["FAIL", "h6", 47.0717, 38.98, 436, 533]]}, {"task": "fleet-frontier-bursty", "trial": "xobde7D", "reward": "0", "calls": 115, "minutes": 120, "traces": [["PASS", "h1", 36.8467, 37.81, 437, 515], ["PASS", "h2", 23.5317, 26.73, 431, 499], ["PASS", "h3", 35.6417, 36.01, 428, 508], ["FAIL", "h4", 37.33, 34.37, 374, 402], ["FAIL", "h5", 34.52, 32.44, 431, 509], ["FAIL", "h6", 41.1467, 38.98, 439, 533]]}, {"task": "fleet-frontier-memheavy", "trial": "yPhKrVS", "reward": "0", "calls": 49, "minutes": 120, "traces": [["FAIL", "h1", 181.976, 171.93, 2470, 2517], ["FAIL", "h2", 151.1893, 129.46, 2249, 2384], ["PASS", "h3", 152.8253, 156.55, 2288, 2422], ["FAIL", "h4", 135.4053, 126.0, 2306, 2417], ["FAIL", "h5", 196.476, 174.79, 2303, 2447], ["FAIL", "h6", 137.1347, 132.1, 2293, 2192]]}, {"task": "fleet-frontier-memheavy", "trial": "hw5EZVq", "reward": "0", "calls": 74, "minutes": 120, "traces": [["FAIL", "h1", 171.9333, 171.93, 2380, 2517], ["PASS", "h2", 127.0233, 129.46, 2236, 2384], ["PASS", "h3", 149.0533, 156.55, 2272, 2422], ["FAIL", "h4", 130.9867, 126.0, 2262, 2417], ["PASS", "h5", 167.76, 174.79, 2284, 2447], ["PASS", "h6", 131.3, 132.1, 2065, 2192]]}, {"task": "fleet-frontier-memheavy", "trial": "vMrNVM2", "reward": "0", "calls": 63, "minutes": 61, "traces": [["FAIL", "h1", 178.3377, 171.93, 2398, 2517], ["FAIL", "h2", 142.1693, 129.46, 2233, 2384], ["PASS", "h3", 150.262, 156.55, 2279, 2422], ["FAIL", "h4", 140.4447, 126.0, 2267, 2417], ["FAIL", "h5", 175.3443, 174.79, 2284, 2447], ["FAIL", "h6", 138.1713, 132.1, 2177, 2192]]}];
 const TASKLABEL = {"fleet-autoscaler-frontier":"frontier","fleet-frontier-memheavy":"memheavy","fleet-frontier-bursty":"bursty"};
 const ORDER = ["fleet-autoscaler-frontier","fleet-frontier-memheavy","fleet-frontier-bursty"];
-TRIALS.sort((a,b)=>ORDER.indexOf(a.task)-ORDER.indexOf(b.task));
+TRIALS_V10.sort((a,b)=>ORDER.indexOf(a.task)-ORDER.indexOf(b.task));
+TRIALS_V11.sort((a,b)=>ORDER.indexOf(a.task)-ORDER.indexOf(b.task));
+let TRIALS = TRIALS_V11;
 
-function drawDots(){
+function drawDots(dataset){
+  const list = dataset || TRIALS;
   const svg = document.getElementById("dots");
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
   const W = 900, rowH = 30, top = 26, left = 150, right = 30;
-  const H = top + TRIALS.length*rowH + 34;
+  const H = top + list.length*rowH + 34;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.style.maxWidth = "100%"; svg.style.minWidth = "620px";
   const lo = -20, hi = 40;
   const x = v => left + (v-lo)/(hi-lo)*(W-left-right);
@@ -808,7 +851,7 @@ function drawDots(){
   }
   el("line", {x1:x(0), x2:x(0), y1:top-12, y2:H-28, stroke:"var(--budget)", "stroke-width":2.5});
   const bl = el("text", {x:x(0)+6, y:top-14}); bl.textContent = "budget"; bl.setAttribute("style","fill:var(--budget)");
-  TRIALS.forEach((tr, i) => {
+  list.forEach((tr, i) => {
     const y = top + i*rowH + rowH/2;
     const lab = el("text", {x:left-12, y:y+4, "text-anchor":"end"});
     lab.textContent = `${TASKLABEL[tr.task]} · ${tr.trial}`;
@@ -816,10 +859,21 @@ function drawDots(){
       const pct = Math.max(lo, Math.min(hi, (c/b-1)*100));
       const color = s === "PASS" ? "var(--pass)" : "var(--fail)";
       el("circle", {cx:x(pct), cy:y, r:5.5, fill:color, "fill-opacity":0.85});
-      if (p > slo) el("circle", {cx:x(pct), cy:y, r:9, fill:"none", stroke:"var(--fail)", "stroke-width":1.6});
+      if (p === null || p > slo) el("circle", {cx:x(pct), cy:y, r:9, fill:"none", stroke:"var(--fail)", "stroke-width":1.6});
     });
     const pass = tr.reward === "1";
     const t = el("text", {x:W-right+4, y:y+4}); t.textContent = pass ? "✓" : ""; t.setAttribute("style","fill:var(--pass)");
+  });
+}
+
+function initVersionToggle(){
+  const btns = document.querySelectorAll("#ver-tabs button");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      btns.forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      TRIALS = btn.dataset.ver === "v10" ? TRIALS_V10 : TRIALS_V11;
+      drawDots(TRIALS);
+    });
   });
 }
 
@@ -1007,7 +1061,8 @@ function initTradeoffSim(){
 }
 
 function init(){
-  drawDots();
+  drawDots(TRIALS_V11);
+  initVersionToggle();
   initTradeoffSim();
 }
 init();
